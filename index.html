@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Digital Branding untuk Owner Bisnis | Media Branding ID</title>
+<meta name="description" content="Panduan 7 bab agar bisnis Anda lebih mudah ditemukan, dipahami, dan dipercaya di Google, media sosial, dan AI. Tanpa harus jadi ahli teknis.">
+<meta property="og:title" content="Produk laku, tapi penjualan stagnan? Cek aset digital bisnis Anda">
+<meta property="og:description" content="Panduan praktis 7 bab untuk membangun kehadiran digital yang mudah ditemukan, dipahami, dan dipercaya.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEge_aKX-yp3v9yvEpkUwlohn3_2S9bC_psBv_i8L6YU6_Q5EqthIufGgpWsCerRfNMKb0axwUE5B_mKbW65XTImq6DrKAmKZSkL8_JCLEaaFRXanjAIQK3siW8TvAnfcwUiHW4mIjoQyXmW5Oe-9vAvhydomGRZJj3GHsAPbu44PJgZOLbz672mGgSbejcB/w1600/panduang%20branding%20digital%20mediabranding.id.JPG">
+<meta name="theme-color" content="#0074e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8fd;--surface:#fff;--ink:#0e2745;--muted:#47607c;--line:#d3e0ef;
+  --accent:#0074e0;--accent-ink:#005fb8;--on-accent:#fff;--soft:#e4f1ff;--warn:#fff3c4;--yellow:#ffc400;--alert:#f2541b;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1626;--surface:#12233a;--ink:#e8f0fa;--muted:#9fb4cd;--line:#233a56;
+  --accent:#4da8ff;--accent-ink:#7bbfff;--on-accent:#06182c;--soft:#10304f;--warn:#3a3112;--yellow:#ffd23f;--alert:#ff7a45}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+p{margin:0 0 1em}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:.85em 1.5em;border-radius:10px;border:0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,116,224,.3)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.05rem}
+.logo b{color:var(--accent-ink)}
+header .btn{padding:.55em 1.1em;font-size:.92rem}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(1.65rem,6.4vw,2.9rem);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+.hero h1 .ln{display:block;white-space:nowrap}
+.mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 80%,var(--yellow) 80%,var(--yellow) 94%,transparent 94%);padding-bottom:2px}
+.hero p.lead{font-size:clamp(1.15rem,2.2vw,1.4rem);font-weight:500;line-height:1.55;color:var(--ink);margin:24px 0 32px;max-width:30em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* search mock: the one memorable element */
+.serp{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 48px -24px rgba(14,39,69,.35)}
+.serp .bar{display:flex;align-items:center;gap:10px;border:2px solid var(--accent);border-radius:999px;padding:11px 16px;font-weight:600;font-size:.98rem}
+.serp .bar svg{flex:none;color:var(--accent-ink)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.res{padding:14px 6px;border-bottom:1px solid var(--line)}
+.res small{display:block;color:var(--muted);font-size:.78rem}
+.res strong{display:block;color:var(--accent-ink);font-size:1rem}
+.res span{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
+.res.you{margin:12px 0 4px;border:2px dashed var(--yellow);border-radius:12px;background:var(--warn);padding:14px}
+.res.you strong{color:var(--ink)}
+.cap{font-size:.78rem;color:var(--muted);text-align:center;margin:12px 0 0}
+
+/* problem */
+.problem{padding:56px 0;background:var(--surface);border-block:1px solid var(--line)}
+.problem .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.problem ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.problem li{padding-left:40px;position:relative}
+.problem li:before{content:"!";position:absolute;left:0;top:.2em;width:24px;height:24px;border-radius:50%;background:var(--alert);color:#fff;font-weight:800;font-size:.95rem;line-height:24px;text-align:center}
+.problem p.end{margin:22px 0 0;font-weight:600}
+
+/* chapters */
+.chapters{padding:80px 0}
+.chapters .intro{margin-bottom:36px}
+.chapters .intro h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.chapters .intro p{color:var(--muted);margin-top:14px;font-size:1rem}
+@media (min-width:861px){.chapters .intro h2,.chapters .intro p{white-space:nowrap}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details[open]{border-color:var(--accent)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 24px;gap:14px;align-items:center;padding:20px 22px}
+summary::-webkit-details-marker{display:none}
+summary .n{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}
+summary h3{font-size:1.15rem;font-weight:700}
+summary em{display:inline-block;font-style:normal;font-weight:500;color:var(--ink);background:var(--soft);border-radius:8px;padding:5px 12px;font-size:.95rem;line-height:1.45;margin-top:8px}
+summary:after{content:"+";font-size:1.6rem;font-weight:500;color:var(--accent-ink);text-align:center;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+.body{padding:0 22px 24px 82px}
+.body>p{color:var(--muted)}
+.body dl{margin:0 0 20px;display:grid;gap:14px}
+.body dt{font-weight:700}
+.body dd{margin:2px 0 0;color:var(--muted)}
+.body ol{padding-left:1.2em;margin:0 0 20px;display:grid;gap:12px}
+.body ol li::marker{font-weight:800;color:var(--accent-ink)}
+.body ol b{display:block}
+.body ol span{color:var(--muted)}
+.prinsip{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin:0}
+.prinsip b{display:block;font-size:.9rem;color:var(--accent-ink)}
+.try{background:var(--warn);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:.95rem}
+
+/* offer */
+.offer{padding:0 0 88px}
+.card{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media (prefers-color-scheme:dark){.card{background:var(--surface);color:var(--ink);border:1px solid var(--line)}}
+.card h2{margin-bottom:14px}
+.card p{opacity:.85}
+.card ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.card li{padding-left:30px;position:relative;font-weight:600}
+.card li:before{content:"";position:absolute;left:4px;top:.35em;width:8px;height:14px;border:solid #5cc4ff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.price{background:var(--surface);color:var(--ink);border-radius:18px;padding:28px;text-align:center}
+.price .big{font-size:2.8rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.price .sub{color:var(--muted);margin:8px 0 22px;font-size:.95rem}
+.price .btn{display:block}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:860px){
+  .hero .wrap,.problem .wrap,.card{grid-template-columns:1fr;gap:32px}
+  .body{padding-left:22px}
+  summary{grid-template-columns:44px 1fr 20px;gap:12px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Media Branding <b>ID</b></a>
+    <a class="btn" href="#checkup">Business Digital Checkup</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="ln">Produk laku, harga</span><span class="ln">masuk akal, pasar ada.</span><span class="ln">Kenapa <span class="mark">penjualan</span></span><span class="ln"><span class="mark">masih stagnan</span>?</span></h1>
+      <p class="lead">Panduan 7 bab untuk owner bisnis: cek apakah aset digital Anda mudah ditemukan, dipahami, dan dipercaya calon pelanggan di Google, media sosial, dan AI. Tanpa harus jadi ahli teknis.</p>
+      <div class="actions">
+        <a class="btn" href="#bab">Baca panduannya</a>
+        <a class="btn ghost" href="#checkup">Cek kondisi bisnis saya</a>
+      </div>
+    </div>
+
+    <div class="serp" aria-label="Ilustrasi pencarian pelanggan">
+      <div class="bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>rekomendasi konveksi di Purwokerto<i class="caret"></i></span>
+      </div>
+      <div class="res you"><strong>Bisnis Anda muncul di Atas?</strong><span>Dengan nama, info, dan bukti yang jelas, peluang Anda dipilih jauh lebih besar.</span></div>
+      <div class="res"><small>Contoh pesaing A</small><strong>Konveksi Rapi Jaya Purwokerto</strong><span>★ 4,8 · 120 ulasan · Harga mulai Rp65.000 · Buka 08.00–17.00</span></div>
+      <div class="res"><small>Contoh pesaing B</small><strong>Seragam Nusantara Konveksi</strong><span>Portofolio lengkap, cara pesan jelas, balasan WhatsApp cepat.</span></div>
+      <p class="cap">Ilustrasi. Nama bisnis hanya contoh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Terasa familiar?</h2>
+    <div>
+      <ul>
+        <li>Website, Instagram, dan Google Maps sudah ada, tetapi rasanya hanya sekadar ada.</li>
+        <li>Tim rutin membuat konten dan menjalankan digital marketing, tetapi hasilnya belum memuaskan.</li>
+        <li>Bingung harus memperbaiki dari mana, dan mana yang perlu didahulukan.</li>
+      </ul>
+      <p class="end">Panduan ini membantu Anda memahami peran aset digital dan AI, lalu memakainya lebih maksimal untuk marketing dan branding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapters" id="bab">
+  <div class="wrap">
+    <div class="intro">
+      <h2>7 Bab, 7 Identifikasi Branding untuk Bisnis Anda</h2>
+      <p>Buka setiap bab dan jawab pertanyaannya dengan jujur. Bab yang terasa paling lemah adalah titik awal perbaikan Anda.</p>
+    </div>
+
+    <details open>
+      <summary><span class="n">1</span><span><h3>Konsistensi brand</h3><em>Apakah identitas bisnis sama dan mudah dikenali di semua platform?</em></span></summary>
+      <div class="body">
+        <p>Calon pelanggan bisa menemukan Anda dari banyak pintu. Kalau nama, tampilan, atau informasinya berbeda-beda, mereka jadi ragu: ini bisnis yang sama atau bukan?</p>
+        <dl>
+          <div><dt>Nama bisnis</dt><dd>Tulis sama persis di website, Google, media sosial, marketplace, dan platform lain. Hindari variasi seperti singkatan atau tambahan kata, karena orang bisa mengira itu bisnis yang berbeda.</dd></div>
+          <div><dt>Logo</dt><dd>Pakai logo yang sama di semua tempat, dengan ukuran dan warna yang rapi. Logo yang konsisten membuat bisnis dikenali bahkan sebelum namanya dibaca.</dd></div>
+          <div><dt>Deskripsi bisnis</dt><dd>Rumuskan dalam satu kalimat sederhana: Anda menjual apa, untuk siapa, dan membantu menyelesaikan masalah apa. Pakai kalimat yang sama di bio, website, dan profil Google.</dd></div>
+          <div><dt>Alamat</dt><dd>Samakan penulisannya, termasuk nama jalan, nomor, dan kota. Alamat yang berbeda-beda membuat calon pelanggan ragu dan bisa membingungkan Google Maps.</dd></div>
+          <div><dt>Nomor kontak</dt><dd>Gunakan nomor WhatsApp dan email yang aktif serta seragam. Pastikan juga ada yang membalas, supaya pelanggan tidak berhenti di tengah jalan.</dd></div>
+          <div><dt>Produk atau jasa</dt><dd>Pastikan daftar dan namanya sama di semua platform. Produk yang ada di Instagram tetapi tidak ada di website atau marketplace akan membingungkan pembeli.</dd></div>
+          <div><dt>Identitas visual</dt><dd>Jaga konsistensi warna, gaya foto, font, dan desain. Dengan begitu konten Anda dikenali sekilas, bahkan di antara banyak akun lain.</dd></div>
+          <div><dt>Keunggulan utama</dt><dd>Jelaskan alasan pelanggan sebaiknya memilih Anda: lebih cepat, lebih ahli, lebih terjangkau, atau lebih terpercaya. Ulangi pesan yang sama di semua platform.</dd></div>
+        </dl>
+        <p class="try"><b>Coba sekarang:</b> buka semua akun bisnis Anda berdampingan, lalu bandingkan delapan hal di atas.</p>
+        <p class="prinsip"><b>Prinsip utama</b>Informasi yang konsisten membuat brand mudah dikenali dan mengurangi keraguan.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">2</span><span><h3>Aset digital</h3><em>Apakah bisnis punya kanal digital yang relevan dan terkelola?</em></span></summary>
+      <div class="body">
+        <p>Anda tidak harus hadir di semua platform. Pilih yang paling sesuai dengan cara pelanggan mencari dan berinteraksi dengan bisnis Anda.</p>
+        <dl>
+          <div><dt>Website</dt><dd>Rumah resmi bisnis dan pusat informasi yang Anda kendalikan sendiri, sekaligus dasar agar mudah ditemukan di Google. Uji: bisakah orang memahami bisnis Anda hanya dari website?</dd></div>
+          <div><dt>Media sosial</dt><dd>Tempat menarik perhatian dan membangun kepercayaan lewat konten rutin. Fokus pada platform yang dipakai target market, bukan semuanya sekaligus. Uji: apakah kontennya cocok dengan produk dan audiens?</dd></div>
+          <div><dt>Google Business Profile / Google Maps</dt><dd>Tempat orang mencari lokasi, jam buka, dan ulasan. Profil yang lengkap membantu bisnis lokal muncul di pencarian dan peta. Uji: apakah bisnis sudah muncul dengan ulasan yang meyakinkan?</dd></div>
+          <div><dt>Marketplace</dt><dd>Cocok untuk transaksi praktis dan menjangkau pembeli luar daerah. Foto, deskripsi, dan balasan chat harus terkelola. Uji: apakah toko Anda terkelola dengan baik?</dd></div>
+          <div><dt>WhatsApp Business</dt><dd>Jalur komunikasi sampai closing. Katalog, balasan otomatis, dan label pelanggan membantu melayani lebih cepat. Uji: apakah pengaturan dan cara melayani pertanyaan sudah dievaluasi?</dd></div>
+        </dl>
+        <p class="prinsip"><b>Prinsip utama</b>Tidak perlu hadir di semua platform. Pilih aset yang relevan, lalu kelola dengan baik.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">3</span><span><h3>Visibilitas digital</h3><em>Apakah bisnis muncul ketika calon pelanggan mencarinya?</em></span></summary>
+      <div class="body">
+        <p>Bisnis bagus yang sulit ditemukan akan kehilangan peluang. Jadi tanyakan bukan sekadar “apakah saya ada di online?”, tetapi “apakah saya muncul saat orang mencari?”</p>
+        <dl>
+          <div><dt>Cari nama brand</dt><dd>Ketik nama bisnis Anda di Google. Periksa apakah yang muncul adalah aset resmi Anda, dengan informasi yang benar dan terbaru.</dd></div>
+          <div><dt>Cari produk atau jasa</dt><dd>Ketik produk atau jasa tanpa nama brand, seperti yang dilakukan pelanggan baru. Jika Anda tidak muncul, pesaing yang lebih dulu dilihat.</dd></div>
+          <div><dt>Cari berdasarkan kebutuhan</dt><dd>Di Google atau AI, pakai bahasa masalah pelanggan, misalnya “berapa lama kursus bahasa Jepang sampai bisa komunikasi dasar?” Pertanyaan seperti ini juga menunjukkan konten apa yang perlu Anda buat.</dd></div>
+          <div><dt>Cari berdasarkan lokasi</dt><dd>Gabungkan kebutuhan dan lokasi, seperti “klinik gigi di Kudus” atau “kursus bahasa Mandarin di Bekasi”. Pencarian lokal biasanya paling dekat dengan keputusan membeli.</dd></div>
+          <div><dt>Periksa di Google</dt><dd>Minimal satu aset (website, Google Maps, media sosial, atau marketplace) harus muncul saat brand dan produk Anda dicari. Makin banyak yang muncul, makin kuat kesan bisnis Anda.</dd></div>
+          <div><dt>Periksa di Google Maps</dt><dd>Untuk bisnis lokal, cek apakah Anda muncul, lalu lihat foto, jam buka, dan ulasan yang tampil. Itulah yang dilihat calon pelanggan sebelum datang.</dd></div>
+          <div><dt>Tanya AI</dt><dd>Minta rekomendasi, misalnya “rekomendasi konveksi di Purwokerto”. Lihat apakah bisnis Anda disebut dan bagaimana AI menjelaskannya. Ini cermin seberapa jelas jejak digital Anda.</dd></div>
+        </dl>
+        <p class="prinsip"><b>Prinsip utama</b>Bukan sekadar punya aset digital, tetapi memperbesar peluang bisnis Anda muncul saat orang mencari.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">4</span><span><h3>Informasi bisnis</h3><em>Apakah informasi yang dibutuhkan pelanggan tersedia dan jelas?</em></span></summary>
+      <div class="body">
+        <p>Setelah bisnis Anda ditemukan, informasinya harus cukup jelas untuk dipahami dan dibandingkan.</p>
+        <dl>
+          <div><dt>Produk atau jasa</dt><dd>Tulis dengan jelas apa yang Anda jual atau layanan yang diberikan, dengan istilah yang dipahami pelanggan awam, bukan istilah internal.</dd></div>
+          <div><dt>Harga atau kisaran harga</dt><dd>Jika memungkinkan, tampilkan harga atau kisarannya. Pelanggan yang sudah punya perkiraan biaya lebih percaya diri menghubungi, dan yang menghubungi biasanya lebih serius.</dd></div>
+          <div><dt>Cara pemesanan</dt><dd>Jelaskan langkahnya secara singkat: pilih, hubungi, bayar, terima. Alur yang jelas mengurangi pertanyaan berulang dan pembatalan.</dd></div>
+          <div><dt>Kontak</dt><dd>Tampilkan cara menghubungi dengan jelas dan mudah diklik, seperti tombol WhatsApp, telepon, atau email, di tempat yang mudah terlihat.</dd></div>
+          <div><dt>Jam operasional</dt><dd>Informasikan kapan bisnis bisa dikunjungi atau dihubungi, di semua platform. Jangan lupa memperbarui saat libur atau jadwal berubah.</dd></div>
+          <div><dt>Detail produk atau jasa</dt><dd>Beri gambaran yang mudah dipahami: varian, menu, layanan, bahan, atau proses produksi, sesuai jenis bisnis. Detail membantu pelanggan membayangkan hasilnya.</dd></div>
+          <div><dt>Konsisten di semua platform</dt><dd>Informasi penting harus sama di website, Google, media sosial, dan marketplace. Periksa berkala, terutama setelah ada perubahan harga atau alamat.</dd></div>
+        </dl>
+        <p class="prinsip"><b>Prinsip utama</b>Semakin jelas informasi dasar Anda, semakin besar peluang dipilih dibanding kompetitor yang kurang jelas.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">5</span><span><h3>Kepercayaan market</h3><em>Apakah ada bukti yang membuat orang yakin?</em></span></summary>
+      <div class="body">
+        <p>Informasi saja tidak cukup. Calon pelanggan butuh alasan untuk percaya bahwa bisnis Anda benar-benar layak dipilih.</p>
+        <dl>
+          <div><dt>Review</dt><dd>Bisa berupa screenshot chat, video, ulasan Google Maps, atau rating marketplace. Minta pelanggan yang puas untuk menulis ulasan, dan balas ulasan yang masuk.</dd></div>
+          <div><dt>Rating</dt><dd>Sinyal cepat saat orang masih membandingkan pilihan. Rating tinggi dengan jumlah ulasan yang cukup lebih meyakinkan daripada rating sempurna dari sedikit ulasan.</dd></div>
+          <div><dt>Testimoni</dt><dd>Pengalaman pelanggan sebagai bukti bahwa produk atau jasa Anda benar-benar dipakai. Yang paling kuat adalah yang spesifik: masalah awal, hasil, dan nama atau inisial pelanggan.</dd></div>
+          <div><dt>Portofolio</dt><dd>Kekuatan utama bisnis jasa. Tampilkan hasil kerja terbaik beserta konteksnya. Bisnis retail biasanya lebih kuat di rating dan ulasan.</dd></div>
+          <div><dt>Foto dan video</dt><dd>Tampilkan visual nyata dari produk, tempat, proses, dan aktivitas. Foto asli terasa lebih jujur daripada gambar stok dan menunjukkan bisnis benar-benar ada.</dd></div>
+          <div><dt>Brand mention</dt><dd>Bangun penyebutan brand di platform lain: artikel review, kolaborasi, influencer, blog, atau endorsement. Penyebutan pihak ketiga menambah bobot kepercayaan, termasuk di mata mesin pencari dan AI.</dd></div>
+        </dl>
+        <p class="prinsip"><b>Prinsip utama</b>Bukti nyata membuat calon pembeli merasa aman dan yakin sebelum memilih.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">6</span><span><h3>Konten dan informasi</h3><em>Apakah bisnis aktif memberi informasi yang membantu pelanggan?</em></span></summary>
+      <div class="body">
+        <p>Konten bukan hanya alat jualan. Konten membantu calon pelanggan memahami bisnis, menjawab pertanyaan mereka, dan melihat bahwa Anda menguasai bidangnya.</p>
+        <dl>
+          <div><dt>Media sosial</dt><dd>Paling cepat diterapkan, tetapi harus relevan dengan target market: edukasi, tren, promosi, atau di balik layar. Campur jenis konten agar tidak melulu jualan.</dd></div>
+          <div><dt>Artikel web</dt><dd>Jawab pertanyaan yang sering dicari orang tentang produk atau jasa Anda. Terbitkan di website sendiri atau di web lain lewat artikel berbayar agar lebih mudah ditemukan.</dd></div>
+          <div><dt>Edukasi produk atau jasa</dt><dd>Jelaskan manfaat, perbedaan, cara kerja, dan cara memilih secara rutin. Pelanggan yang paham lebih mudah yakin dan lebih jarang menawar asal-asalan.</dd></div>
+          <div><dt>Konten dari pertanyaan pelanggan</dt><dd>Jadikan pertanyaan dan keluhan yang masuk lewat chat, komentar, atau ulasan sebagai sumber ide. Satu pertanyaan yang sering muncul layak jadi satu konten.</dd></div>
+          <div><dt>Konten yang menunjukkan keahlian</dt><dd>Bagikan pengalaman, studi kasus, atau pengetahuan khas bidang Anda. Konten eksklusif seperti ini sulit ditiru dan menegaskan bahwa Anda ahli.</dd></div>
+          <div><dt>Konsisten terbit</dt><dd>Perbarui secara berkala dengan jadwal yang realistis. Lebih baik rutin sedikit daripada sekali banyak lalu berhenti, agar aset digital terus tumbuh.</dd></div>
+        </dl>
+        <p class="prinsip"><b>Prinsip utama</b>Konten yang memahami target market, relevan, dan konsisten akan bekerja sebagai alat marketing dan branding Anda.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="n">7</span><span><h3>Alur calon pelanggan</h3><em>Bagaimana pelanggan menemukan dan memilih di era digital dan AI?</em></span></summary>
+      <div class="body">
+        <p>Terakhir, pahami perilaku calon pelanggan hari ini. Perjalanan mereka biasanya seperti ini:</p>
+        <ol>
+          <li><b>Mencari secara online</b><span>Lewat Google, AI, media sosial, dan Google Maps. Pastikan keyword produk dan brand Anda bisa ditemukan di semua tempat itu, bukan hanya satu.</span></li>
+          <li><b>Mempertimbangkan dan membandingkan</b><span>Selain harga, mereka menelusuri jejak digital yang ditemukan: website, ulasan, konten, dan balasan chat. Lalu mereka membandingkan satu bisnis dengan yang lain.</span></li>
+          <li><b>Menentukan pilihan</b><span>Mereka memilih bisnis yang memberi alasan paling relevan dan meyakinkan untuk dipercaya, bukan selalu yang termurah.</span></li>
+        </ol>
+        <p class="prinsip"><b>Prinsip utama</b>Alasan pelanggan memilih itulah dasar untuk memaksimalkan setiap aset digital Anda.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="offer" id="checkup">
+  <div class="wrap">
+    <div class="card">
+      <div>
+        <h2>Seberapa kuat bisnis Anda di dunia digital?</h2>
+        <p>Jangan berhenti di merasa sudah punya aset digital. Periksa satu per satu: apakah informasinya konsisten, asetnya lengkap, mudah ditemukan, jelas, dipercaya, dan terus diperbarui?</p>
+        <ul>
+          <li>Tahu apa yang sudah baik</li>
+          <li>Tahu apa yang masih kurang</li>
+          <li>Tahu apa yang perlu diperbaiki lebih dulu</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div style="font-weight:700;margin-bottom:10px">Business Digital Checkup</div>
+        <div class="big">Rp57.000</div>
+        <div class="sub">43 poin skoring praktis</div>
+        <!-- GANTI href di bawah dengan link order/pembayaran Anda (WhatsApp, Lynk.id, Tokopedia, dll.) -->
+        <a class="btn" href="GANTI-DENGAN-LINK-ORDER">Cek kondisi bisnis Anda</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Media Branding ID</span>
+    <a href="https://mediabrandingid.blogspot.com/">mediabrandingid.blogspot.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
