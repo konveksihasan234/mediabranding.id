@@ -3,3 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/konvek17/mediabranding.id/
     - /bin/cp -f index.html robots.txt sitemap.xml $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/panduan-digital-branding-7bab
+    - /bin/cp -f panduan-digital-branding-7bab/index.html $DEPLOYPATH/panduan-digital-branding-7bab/
