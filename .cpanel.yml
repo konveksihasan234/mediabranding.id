@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/konvek17/mediabranding.id/
-    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -f index.html robots.txt sitemap.xml $DEPLOYPATH
