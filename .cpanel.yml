@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/konvek17/mediabranding.id/
+    - /bin/cp -f index.html $DEPLOYPATH
