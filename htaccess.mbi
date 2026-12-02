@@ -1,0 +1,10 @@
+# BEGIN MBI (dikelola otomatis oleh deploy, jangan diubah manual)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^robots\.txt$ /robots.php [L]
+RewriteRule ^blog/?$ /blog.php [L]
+RewriteRule ^blog/kategori/([a-z0-9-]+)/?$ /blog.php?cat=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ /blog.php?slug=$1 [L,QSA]
+</IfModule>
+# END MBI

@@ -2,12 +2,10 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/konvek17/mediabranding.id/
-    - /bin/cp -f index.html robots.txt sitemap.xml $DEPLOYPATH
-    - /bin/mkdir -p $DEPLOYPATH/panduan-digital-branding-7bab
-    - /bin/cp -f panduan-digital-branding-7bab/index.html $DEPLOYPATH/panduan-digital-branding-7bab/
-    - /bin/mkdir -p $DEPLOYPATH/api $DEPLOYPATH/admin $DEPLOYPATH/inc
-    - /bin/cp -f api/lead.php $DEPLOYPATH/api/
-    - /bin/cp -f admin/index.php $DEPLOYPATH/admin/
-    - /bin/cp -f inc/lib.php $DEPLOYPATH/inc/
-    - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
-    - /bin/cp -f ig-icon.png $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/panduan-digital-branding-7bab $DEPLOYPATH/uploads
+    - /bin/cp -f index.php blog.php sitemap.php robots.php $DEPLOYPATH
+    - /bin/cp -rf admin api inc tpl $DEPLOYPATH
+    - /bin/cp -f panduan-digital-branding-7bab/index.php $DEPLOYPATH/panduan-digital-branding-7bab/
+    - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png ig-icon.png $DEPLOYPATH
+    - /bin/bash tools/install-htaccess.sh $DEPLOYPATH
+    - /bin/rm -f $DEPLOYPATH/index.html $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml $DEPLOYPATH/panduan-digital-branding-7bab/index.html

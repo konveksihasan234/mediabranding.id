@@ -1,0 +1,65 @@
+<style>
+.mdl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(17,17,40,.55);backdrop-filter:blur(3px)}
+.mdl[hidden]{display:none}
+.mdl-box{position:relative;width:100%;max-width:440px;background:#fff;border-radius:22px;padding:34px 30px 28px;box-shadow:0 30px 80px rgba(30,20,90,.3)}
+.mdl-box h3{font-size:22px;margin-bottom:10px}
+.mdl-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:28px;line-height:1;color:var(--mute);cursor:pointer;padding:6px 10px}
+.mdl-box label{display:block;font-weight:600;font-size:14.5px;margin:18px 0 6px}
+.mdl-box input[type=email]{width:100%;padding:13px 15px;border:1.5px solid #cfcfdc;border-radius:12px;font:inherit}
+.mdl-box input[type=email]:focus{outline:3px solid var(--violet);outline-offset:1px;border-color:var(--violet)}
+.mdl-box .btn{width:100%;margin-top:16px;cursor:pointer;font-family:inherit}
+.mdl-box .btn[disabled]{opacity:.65;cursor:wait}
+.mdl-box .small{font-size:12.5px;margin:14px 0 0;line-height:1.5}
+.lead-err{color:#b42318;font-size:14px;margin:10px 0 0;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<div class="mdl" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadTitle" hidden>
+<div class="mdl-box">
+<button class="mdl-x" type="button" aria-label="Tutup" data-close>&times;</button>
+<div class="eyebrow">Free Guide</div>
+<h3 id="leadTitle">Masukkan email untuk membuka panduannya</h3>
+<p class="mute" style="margin:0">Panduan 8 bab (Bab 0 sampai 7) agar bisnis Anda lebih mudah ditemukan, dipahami, dan dipercaya.</p>
+<form id="leadForm" novalidate>
+<label for="leadEmail">Email Anda</label>
+<input id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" required>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="src" value="free-guide">
+<p class="lead-err" id="leadErr" role="alert" aria-live="polite"></p>
+<button class="btn" type="submit" id="leadBtn">Buka Panduan</button>
+<p class="mute small">Email Anda dipakai Media Branding ID untuk keperluan panduan ini dan informasi terkait.</p>
+</form>
+</div></div>
+<script>
+(function(){
+var KEY='mb_lead',m=document.getElementById('leadModal');if(!m)return;
+var f=document.getElementById('leadForm'),er=document.getElementById('leadErr'),bt=document.getElementById('leadBtn'),em=document.getElementById('leadEmail'),last=null;
+function has(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+function remember(){try{localStorage.setItem(KEY,'1')}catch(e){}}
+function openM(){last=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){em.focus()},30)}
+function closeM(){m.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
+function reset(){bt.disabled=false;bt.textContent='Buka Panduan'}
+var links=document.querySelectorAll('a[data-guide]');
+for(var i=0;i<links.length;i++){links[i].addEventListener('click',function(e){if(has())return;e.preventDefault();openM()})}
+m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-close'))closeM()});
+document.addEventListener('keydown',function(e){
+if(m.hidden)return;
+if(e.key==='Escape'){closeM();return}
+if(e.key==='Tab'){var els=m.querySelectorAll('button,input,a[href]');var a=[];for(var j=0;j<els.length;j++){if(els[j].tabIndex>=0&&!els[j].disabled&&els[j].type!=='hidden'&&!els[j].closest('.hp'))a.push(els[j])}
+if(!a.length)return;var first=a[0],end=a[a.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();end.focus()}else if(!e.shiftKey&&document.activeElement===end){e.preventDefault();first.focus()}}
+});
+f.addEventListener('submit',function(e){
+e.preventDefault();er.textContent='';
+var v=em.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){er.textContent='Masukkan email yang valid.';em.focus();return}
+bt.disabled=true;bt.textContent='Mengirim...';
+fetch('/api/lead.php',{method:'POST',body:new FormData(f),credentials:'same-origin'})
+.then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+.then(function(x){
+if(x.j&&x.j.ok){remember();location.href=x.j.redirect||'/panduan-digital-branding-7bab/';return}
+er.textContent=x.s===429?'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.':(x.j&&x.j.error==='email'?'Masukkan email yang valid.':'Terjadi gangguan. Coba lagi sebentar.');
+reset()})
+.catch(function(){er.textContent='Terjadi gangguan. Coba lagi sebentar.';reset()});
+});
+})();
+</script>
