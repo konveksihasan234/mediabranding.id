@@ -23,7 +23,7 @@ $err = '';
 
 function mbi_page_head($title) {
     echo '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-       . '<meta name="robots" content="noindex,nofollow"><title>' . h($title) . '</title><style>'
+       . '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>' . h($title) . '</title><style>'
        . ':root{--ink:#111;--mute:#5c5c6b;--violet:#7C3AED;--blue:#2F5BFF;--line:#E8E8F0;--tint:#F7F7FC;--red:#b42318}'
        . '*{box-sizing:border-box}body{margin:0;background:var(--tint);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}'
        . '.wrap{max-width:980px;margin:0 auto;padding:24px 20px 60px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}'

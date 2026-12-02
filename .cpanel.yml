@@ -9,3 +9,4 @@ deployment:
     - /bin/cp -f api/lead.php $DEPLOYPATH/api/
     - /bin/cp -f admin/index.php $DEPLOYPATH/admin/
     - /bin/cp -f inc/lib.php $DEPLOYPATH/inc/
+    - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
