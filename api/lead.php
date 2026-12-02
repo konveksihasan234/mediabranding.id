@@ -5,7 +5,7 @@ require __DIR__ . '/../inc/lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-header('X-Robots-Tag: noindex');
+header('X-Robots-Tag: noindex, nofollow');
 
 function mbi_json($code, $arr) { http_response_code($code); echo json_encode($arr); exit; }
 
