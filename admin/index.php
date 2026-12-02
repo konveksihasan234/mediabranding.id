@@ -29,7 +29,7 @@ $authed = !$setup && !empty($_SESSION['ok']) && !empty($_SESSION['t']) && (time(
 $ip = mbi_ip_hash();
 $err = '';
 
-$mods = ['leads' => 'Leads', 'posts' => 'Artikel', 'post' => 'Editor artikel', 'cats' => 'Kategori', 'seo' => 'Pengaturan SEO', 'upload' => '', 'preview' => ''];
+$mods = ['leads' => 'Leads', 'posts' => 'Artikel', 'post' => 'Editor artikel', 'cats' => 'Kategori Blog', 'seo' => 'Pengaturan SEO', 'upload' => '', 'preview' => ''];
 $m = isset($_GET['m']) && isset($mods[$_GET['m']]) ? (string)$_GET['m'] : 'leads';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

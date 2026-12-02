@@ -59,7 +59,7 @@ function mbi_page_auth($setup, $err, $csrf) {
 }
 function mbi_shell_start($title, $active) {
     mbi_page_head($title . ' · mediabranding.id');
-    $tabs = ['leads' => ['Leads', '/admin/'], 'posts' => ['Artikel', '/admin/?m=posts'], 'cats' => ['Kategori', '/admin/?m=cats'], 'seo' => ['SEO', '/admin/?m=seo']];
+    $tabs = ['leads' => ['Leads', '/admin/'], 'posts' => ['Artikel', '/admin/?m=posts'], 'cats' => ['Kategori Blog', '/admin/?m=cats'], 'seo' => ['SEO', '/admin/?m=seo']];
     if ($active === 'post') $active = 'posts';
     echo '<div class="wrap"><div class="top"><h1>' . h($title) . '</h1><div class="tr">'
        . '<span class="clock" id="clock" title="Waktu Indonesia Barat (WIB)">' . h(mbi_fmt(date('c'))) . ' WIB</span>'

@@ -41,7 +41,7 @@ function mbi_adm_cats_view() {
     foreach (mbi_post_all() as $p) { $count[$p['category']] = (isset($count[$p['category']]) ? $count[$p['category']] : 0) + 1; }
     ?>
   <div class="card">
-    <h2>Tambah kategori</h2>
+    <h2>Tambah kategori blog</h2>
     <form method="post" class="grid2">
       <?= mbi_csrf_field() ?><input type="hidden" name="action" value="add">
       <div><label for="cn">Nama</label><input id="cn" type="text" name="name" maxlength="60" required></div>
@@ -51,7 +51,7 @@ function mbi_adm_cats_view() {
     </form>
   </div>
   <div class="card">
-    <h2>Daftar kategori</h2>
+    <h2>Daftar kategori blog</h2>
     <?php if (!$cats): ?><p class="mute">Belum ada kategori.</p><?php else: ?>
     <?php foreach ($cats as $c): ?>
       <form method="post" class="grid2" style="border-top:1px solid var(--line);padding-bottom:14px">
