@@ -41,6 +41,7 @@ function mbi_page_head($title) {
        . 'table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:0}'
        . '.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.row form{flex:1;min-width:220px;display:flex;gap:8px}'
        . '.pg{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.pg a,.pg span{padding:6px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:#fff}.pg span{background:var(--violet);color:#fff;border-color:var(--violet)}'
+       . '.tr{display:flex;align-items:center;gap:14px}.clock{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}'
        . '.mute{color:var(--mute)}.auth{max-width:380px;margin:12vh auto 0}'
        . '@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.src{display:none}}'
        . '</style></head><body>';
@@ -164,7 +165,10 @@ mbi_page_head('Leads · mediabranding.id');
 <div class="wrap">
   <div class="top">
     <h1>Leads Free Guide</h1>
-    <form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="action" value="logout"><button class="btn o" type="submit">Keluar</button></form>
+    <div class="tr">
+      <span class="clock" id="clock" title="Waktu Indonesia Barat (WIB)"><?= h(mbi_fmt(date('c'))) ?> WIB</span>
+      <form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="action" value="logout"><button class="btn o" type="submit">Keluar</button></form>
+    </div>
   </div>
   <?php if (!is_writable(mbi_dir())): ?><div class="warn">Folder data tidak bisa ditulis. Email baru tidak akan tersimpan.</div><?php endif; ?>
   <?php if ($flash !== ''): ?><p class="ok" role="status"><?= h($flash) ?></p><?php endif; ?>
@@ -223,4 +227,13 @@ mbi_page_head('Leads · mediabranding.id');
     <?php endif; ?>
   </div>
 </div>
+<script>
+(function(){
+var el=document.getElementById('clock');if(!el||!window.Intl)return;
+var f=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function tick(){var o={},p=f.formatToParts(new Date());for(var i=0;i<p.length;i++)o[p[i].type]=p[i].value;
+el.textContent=o.weekday+', '+o.day+' '+o.month+' '+o.year+' · '+o.hour+':'+o.minute+':'+o.second+' WIB'}
+tick();setInterval(tick,1000);
+})();
+</script>
 </body></html>
