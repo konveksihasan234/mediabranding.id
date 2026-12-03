@@ -133,7 +133,7 @@ function mbi_blog_css() {
     . '.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(47,91,255,.22)}.btn.o{background:#fff;color:var(--ink);border-color:var(--ink)}'
     . 'a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}'
     . 'header.top{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}'
-    . '.nav{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none}.logo b{color:var(--violet)}'
+    . '.nav{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none}.logo b{color:var(--violet)}.logo img{display:block;height:47px;width:auto}@media(max-width:480px){.logo img{height:36px}}'
     . 'nav.m{display:flex;gap:30px;font-size:14.5px;font-weight:500;color:var(--mute)}nav.m a{text-decoration:none}nav.m a:hover,nav.m a.on{color:var(--ink)}.nav .btn{padding:9px 20px;font-size:14px}'
     . '@media(max-width:760px){nav.m{display:none}}'
     . '.pagehead{padding:56px 0 24px}.pagehead p{max-width:620px;font-size:18px}'
@@ -166,7 +166,7 @@ function mbi_blog_layout($title, $head, $body, $active = 'blog', $banner = '') {
         . '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
         . '<style>' . mbi_blog_css() . '</style></head><body>';
     if ($banner !== '') $o .= '<div class="prev">' . $banner . '</div>';
-    $o .= '<header class="top"><div class="wrap nav"><a class="logo" href="/">media<b>branding</b>.id</a>'
+    $o .= '<header class="top"><div class="wrap nav"><a class="logo" href="/" aria-label="Media Branding ID, ke beranda"><img src="/logo.svg" width="271" height="47" alt="MediaBranding.id - Digital Branding di Era AI"></a>'
         . '<nav class="m"><a href="/#solusi">Digital Branding</a><a href="/#tentang">Tentang</a><a href="/#paket">Paket</a><a href="/blog/"' . ($active === 'blog' ? ' class="on"' : '') . '>Blog</a></nav>'
         . '<a class="btn" href="/panduan-digital-branding-7bab/" data-guide>Free Guide</a></div></header>'
         . $body

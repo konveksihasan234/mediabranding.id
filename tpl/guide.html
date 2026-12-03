@@ -51,7 +51,7 @@ p{margin:0 0 1em}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.05rem}
-.logo b{color:var(--accent-ink)}
+.logo b{color:var(--accent-ink)}.logo img{display:block;height:47px;width:auto}@media(max-width:480px){.logo img{height:36px}}
 header .btn{padding:.55em 1.1em;font-size:.92rem}
 
 /* hero */
@@ -143,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="/">Media Branding <b>ID</b></a>
+    <a class="logo" href="/" aria-label="Media Branding ID, ke beranda"><img src="/logo.svg" width="271" height="47" alt="MediaBranding.id - Digital Branding di Era AI"></a>
   </div>
 </header>
 

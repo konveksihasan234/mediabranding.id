@@ -6,6 +6,6 @@ deployment:
     - /bin/cp -f index.php blog.php sitemap.php robots.php $DEPLOYPATH
     - /bin/cp -rf admin api inc tpl $DEPLOYPATH
     - /bin/cp -f panduan-digital-branding-7bab/index.php $DEPLOYPATH/panduan-digital-branding-7bab/
-    - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png ig-icon.png $DEPLOYPATH
+    - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png ig-icon.png logo.svg $DEPLOYPATH
     - /bin/bash tools/install-htaccess.sh $DEPLOYPATH
     - /bin/rm -f $DEPLOYPATH/index.html $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml $DEPLOYPATH/panduan-digital-branding-7bab/index.html
