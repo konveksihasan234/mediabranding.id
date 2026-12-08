@@ -314,7 +314,8 @@ function mbi_sitemap_xml() {
 }
 function mbi_robots_txt() {
     $g = mbi_seo_get()['global'];
-    if (!empty($g['noindex_all'])) return "User-agent: *\nDisallow: /\n";
+    // robots.txt selalu ramah SEO. Pemblokiran total (noindex_all) hanya lewat meta noindex,
+    // supaya Google tetap bisa merayapi dan membaca sitemap/halaman saat opsi dimatikan.
     $o = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n";
     $extra = trim((string)$g['robots_extra']);
     if ($extra !== '') $o .= $extra . "\n";

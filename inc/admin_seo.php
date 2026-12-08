@@ -59,6 +59,7 @@ function mbi_f($name, $val, $label, $hint = '', $max = 0, $type = 'text') {
 function mbi_adm_seo_view() {
     $s = mbi_seo_get(); $g = $s['global'];
     ?>
+  <?php if ($g['noindex_all']): ?><p class="bad" role="alert"><b>Situs sedang diblokir dari Google.</b> Opsi “Blokir seluruh situs” aktif: semua halaman diberi noindex dan sitemap kosong. Hilangkan centangnya di bagian Pengindeksan lalu simpan.</p><?php endif; ?>
   <form method="post" class="seoform">
     <?= mbi_csrf_field() ?><input type="hidden" name="action" value="save">
     <div class="card">
