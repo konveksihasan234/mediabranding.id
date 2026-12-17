@@ -81,6 +81,22 @@ function mbi_faq_schema($html) {
     }
     return $q ? ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q] : null;
 }
+/* Skema layanan konsultasi: harga dibaca dari template halaman supaya selalu sama dengan yang tampil. */
+function mbi_consult_schema($html, $url, $desc) {
+    $g = mbi_seo_get()['global'];
+    $offers = [];
+    if (preg_match_all('#<h3>([^<]+)</h3><span class="price">IDR ([\d\.]+)</span>#', $html, $m, PREG_SET_ORDER)) {
+        foreach ($m as $x) {
+            $name = html_entity_decode(trim($x[1]), ENT_QUOTES, 'UTF-8');
+            $offers[] = ['@type' => 'Offer', 'price' => str_replace('.', '', $x[2]), 'priceCurrency' => 'IDR', 'itemOffered' => ['@type' => 'Service', 'name' => $name]];
+        }
+    }
+    $same = array_values(array_filter(array_map('trim', preg_split('/\R/', (string)$g['org_sameas']))));
+    return ['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Konsultasi Digital Branding', 'url' => $url, 'description' => $desc,
+        'provider' => ['@type' => 'Person', 'name' => $g['org_founder'], 'alternateName' => 'Alif Al Azhar', 'jobTitle' => $g['org_job'], 'url' => mbi_base() . '/', 'sameAs' => $same],
+        'areaServed' => $g['org_area'], 'inLanguage' => 'id',
+        'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Paket konsultasi', 'itemListElement' => $offers]];
+}
 function mbi_breadcrumb_schema($items) { // [[name,url],...]
     $l = []; $i = 1;
     foreach ($items as $it) { $l[] = ['@type' => 'ListItem', 'position' => $i++, 'name' => $it[0], 'item' => $it[1]]; }
@@ -104,6 +120,7 @@ function mbi_render_page($key) {
         $faq = mbi_faq_schema($tpl); if ($faq) $schema[] = $faq;
     } else {
         $schema[] = mbi_breadcrumb_schema([['Beranda', mbi_base() . '/'], [$pages[$key]['label'], $x['url']]]);
+        if ($key === 'konsultasi') { $cs = mbi_consult_schema($tpl, $x['url'], $desc); if ($cs) $schema[] = $cs; }
     }
     $head = mbi_head_tags(['title' => $x['title'], 'description' => $desc, 'url' => $x['url'], 'image' => $pg['og_image'], 'noindex' => $pg['noindex'],
         'og_title' => $pg['og_title'], 'og_description' => $pg['og_description'], 'schema' => $schema]);

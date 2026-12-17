@@ -32,6 +32,7 @@ function mbi_pages() {
     return [
         'home'  => ['label' => 'Homepage', 'path' => '/', 'tpl' => 'home.html'],
         'guide' => ['label' => 'Panduan 7 Bab (Free Guide)', 'path' => '/panduan-digital-branding-7bab/', 'tpl' => 'guide.html'],
+        'konsultasi' => ['label' => 'Konsultasi Digital Branding', 'path' => '/konsultan-digital-branding-marketing/', 'tpl' => 'consult.html'],
         'blog'  => ['label' => 'Blog (halaman daftar artikel)', 'path' => '/blog/', 'tpl' => null],
     ];
 }
@@ -67,6 +68,10 @@ function mbi_seo_defaults() {
                 'description' => 'Panduan 8 bab (Bab 0 sampai 7) agar bisnis Anda lebih mudah ditemukan, dipahami, dan dipercaya di Google, media sosial, dan AI. Tanpa harus jadi ahli teknis.',
                 'og_title' => 'Produk laku, tapi penjualan stagnan? Cek aset digital bisnis Anda',
                 'og_description' => 'Panduan praktis 8 bab untuk membangun kehadiran digital yang mudah ditemukan, dipahami, dan dipercaya.',
+            ]),
+            'konsultasi' => array_replace($page, [
+                'title' => 'Konsultan Digital Branding & Marketing | Alif Al Azhar',
+                'description' => 'Konsultasi digital branding dan marketing untuk pemilik bisnis bersama Alif Al Azhar: online Rp300.000 atau offline Rp650.000, bayar setelah sesi.',
             ]),
             'blog' => array_replace($page, [
                 'title' => 'Blog Digital Branding untuk Owner Bisnis | Media Branding ID',
