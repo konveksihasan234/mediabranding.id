@@ -109,6 +109,50 @@ function mbi_page_seo($key) {
     $url = $pg['canonical'] !== '' ? $pg['canonical'] : mbi_abs($pages[$key]['path']);
     return ['page' => $pg, 'url' => $url, 'title' => $pg['title'] !== '' ? $pg['title'] : $s['global']['site_name']];
 }
+/* Menu header: satu sumber untuk semua halaman (beranda, panduan, konsultasi, blog). */
+function mbi_menu_items() {
+    return [
+        'home'       => ['Home', '/'],
+        'about'      => ['About', '/blog/digital-branding-bisnis-pengertian-manfaat-dan-cara-kerja/'],
+        'konsultasi' => ['Konsultasi', '/konsultan-digital-branding-marketing/'],
+        'brand'      => ['Brand Insight', '/blog/kategori/brand-insight/'],
+        'blog'       => ['Blog', '/blog/'],
+    ];
+}
+function mbi_header($active = '', $maxw = 1040) {
+    $css = 'header.mbh{display:block;padding:0;margin:0;position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #E8E8F0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;line-height:1.4}'
+        . 'header.mbh .mbi{max-width:' . (int)$maxw . 'px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:24px;position:relative}'
+        . 'header.mbh .mbl{display:block;flex:none}header.mbh .mbl img{display:block;height:47px;width:auto}'
+        . 'header.mbh .mbn{display:flex;gap:28px;margin-left:auto;font-size:14.5px;font-weight:500}'
+        . 'header.mbh .mbn a{white-space:nowrap;color:#5c5c6b;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}'
+        . 'header.mbh .mbn a:hover{color:#111}header.mbh .mbn a.on{color:#111;border-bottom-color:#7C3AED}'
+        . 'header.mbh .mbc{flex:none;display:inline-block;background:#2F5BFF;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 20px;border-radius:99px;border:1.5px solid #2F5BFF;transition:transform .15s}'
+        . 'header.mbh .mbc:hover{transform:translateY(-1px)}'
+        . 'header.mbh .mbt{display:none;margin-left:auto;background:none;border:0;padding:10px;cursor:pointer;color:#111}'
+        . 'header.mbh .mbt span,header.mbh .mbt span:before,header.mbh .mbt span:after{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;content:"";position:relative}'
+        . 'header.mbh .mbt span:before{position:absolute;top:-7px}header.mbh .mbt span:after{position:absolute;top:7px}'
+        . 'header.mbh a:focus-visible,header.mbh button:focus-visible{outline:3px solid #7C3AED;outline-offset:3px}'
+        . '@media(max-width:860px){header.mbh .mbl img{height:36px}header.mbh .mbt{display:block}header.mbh .mbc{display:none}'
+        . 'header.mbh .mbn{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid #E8E8F0;padding:8px 24px 18px;box-shadow:0 14px 30px rgba(20,20,60,.08)}'
+        . 'header.mbh.open .mbn{display:flex}header.mbh .mbn a{padding:13px 0;border-bottom:1px solid #F0F0F6;font-size:16px}header.mbh .mbn a.on{border-bottom-color:#7C3AED}'
+        . 'header.mbh .mbn .mbm{display:inline-block;margin-top:14px;text-align:center;background:#2F5BFF;color:#fff;border-radius:99px;border:0;padding:12px 20px}}'
+        . '@media(min-width:861px){header.mbh .mbn .mbm{display:none}}';
+    $o = '<style>' . $css . '</style><header class="mbh"><div class="mbi">'
+        . '<a class="mbl" href="/" aria-label="Media Branding ID, ke beranda"><img src="/logo.svg" width="271" height="47" alt="MediaBranding.id - Digital Branding di Era AI"></a>'
+        . '<div class="mbn" id="mbn" role="navigation" aria-label="Menu utama">';
+    foreach (mbi_menu_items() as $k => $it) {
+        $o .= '<a href="' . h($it[1]) . '"' . ($k === $active ? ' class="on" aria-current="page"' : '') . '>' . h($it[0]) . '</a>';
+    }
+    $o .= '<a class="mbm" href="/panduan-digital-branding-7bab/" data-guide>Free Guide</a></div>'
+        . '<a class="mbc" href="/panduan-digital-branding-7bab/" data-guide>Free Guide</a>'
+        . '<button class="mbt" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mbn" onclick="var h=this.closest(\'header\');var o=h.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)"><span></span></button>'
+        . '</div></header>';
+    return $o;
+}
+function mbi_replace_header($html, $active, $maxw = 1040) {
+    $hdr = mbi_header($active, $maxw);
+    return preg_replace_callback('#<!--MBI_HEADER-->.*?<!--/MBI_HEADER-->#s', function () use ($hdr) { return $hdr; }, $html, 1);
+}
 function mbi_render_page($key) {
     $pages = mbi_pages(); $s = mbi_seo_get(); $g = $s['global'];
     $tpl = (string)file_get_contents(mbi_root() . '/tpl/' . $pages[$key]['tpl']);
@@ -125,6 +169,7 @@ function mbi_render_page($key) {
     $head = mbi_head_tags(['title' => $x['title'], 'description' => $desc, 'url' => $x['url'], 'image' => $pg['og_image'], 'noindex' => $pg['noindex'],
         'og_title' => $pg['og_title'], 'og_description' => $pg['og_description'], 'schema' => $schema]);
     $tpl = preg_replace_callback('#<!--MBI_SEO-->.*?<!--/MBI_SEO-->#s', function () use ($head) { return $head; }, $tpl, 1);
+    $tpl = mbi_replace_header($tpl, $key === 'home' ? 'home' : ($key === 'konsultasi' ? 'konsultasi' : ''), 1040);
     $title = h($x['title']);
     $tpl = preg_replace_callback('#<title>.*?</title>#s', function () use ($title) { return '<title>' . $title . '</title>'; }, $tpl, 1);
     header('Content-Type: text/html; charset=utf-8');
@@ -133,7 +178,7 @@ function mbi_render_page($key) {
 /* Cadangan bila pengaturan/PHP bermasalah: tampilkan template apa adanya (SEO bawaan di dalam template). */
 function mbi_render_page_fallback($tplFile) {
     $tpl = (string)@file_get_contents($tplFile);
-    $tpl = str_replace(['<!--MBI_SEO-->', '<!--/MBI_SEO-->'], '', $tpl);
+    $tpl = str_replace(['<!--MBI_SEO-->', '<!--/MBI_SEO-->', '<!--MBI_HEADER-->', '<!--/MBI_HEADER-->'], '', $tpl);
     header('Content-Type: text/html; charset=utf-8');
     echo $tpl;
 }
@@ -183,9 +228,7 @@ function mbi_blog_layout($title, $head, $body, $active = 'blog', $banner = '') {
         . '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
         . '<style>' . mbi_blog_css() . '</style></head><body>';
     if ($banner !== '') $o .= '<div class="prev">' . $banner . '</div>';
-    $o .= '<header class="top"><div class="wrap nav"><a class="logo" href="/" aria-label="Media Branding ID, ke beranda"><img src="/logo.svg" width="271" height="47" alt="MediaBranding.id - Digital Branding di Era AI"></a>'
-        . '<nav class="m"><a href="/#solusi">Digital Branding</a><a href="/#tentang">Tentang</a><a href="/#paket">Paket</a><a href="/blog/"' . ($active === 'blog' ? ' class="on"' : '') . '>Blog</a></nav>'
-        . '<a class="btn" href="/panduan-digital-branding-7bab/" data-guide>Free Guide</a></div></header>'
+    $o .= mbi_header($active)
         . $body
         . '<footer class="ft"><div class="wrap fg"><a class="logo" href="/">media<b>branding</b>.id</a><div>© ' . date('Y') . ' ' . h($g['site_name']) . '</div>'
         . '<a class="ig" href="https://www.instagram.com/mediabranding.id/" target="_blank" rel="noopener"><img src="/ig-icon.png" width="20" height="20" alt="" loading="lazy" style="border-radius:5px"><span>Instagram @mediabranding.id</span></a></div></footer>'
@@ -239,7 +282,7 @@ function mbi_render_blog_index($catSlug, $page) {
     }
     $b .= '</div></main>';
     header('Content-Type: text/html; charset=utf-8');
-    echo mbi_blog_layout($title, $head, $b);
+    echo mbi_blog_layout($title, $head, $b, ($cat && $cat['slug'] === 'brand-insight') ? 'brand' : 'blog');
 }
 
 /* ---------- Blog: artikel ---------- */
@@ -282,7 +325,7 @@ function mbi_render_post($p, $preview = false) {
     if ($rel) { $b .= '<section class="related"><div class="wrap"><h2>Artikel lainnya</h2><div class="grid">'; foreach ($rel as $r) $b .= mbi_card($r); $b .= '</div></div></section>'; }
     header('Content-Type: text/html; charset=utf-8');
     if ($preview) header('X-Robots-Tag: noindex, nofollow');
-    echo mbi_blog_layout($x['title'], $head, $b, 'blog', $preview ? 'Pratinjau (hanya terlihat oleh admin). Status: ' . h(mbi_post_state($p)) . '.' : '');
+    echo mbi_blog_layout($x['title'], $head, $b, ($p['slug'] === 'digital-branding-bisnis-pengertian-manfaat-dan-cara-kerja') ? 'about' : 'blog', $preview ? 'Pratinjau (hanya terlihat oleh admin). Status: ' . h(mbi_post_state($p)) . '.' : '');
 }
 function mbi_render_404() {
     http_response_code(404);
