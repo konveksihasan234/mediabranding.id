@@ -28,7 +28,7 @@ function mbi_json_write($file, $data) {
 }
 
 /* ---------- Pengaturan SEO ---------- */
-function mbi_pages() {
+function mbi_pages_base() {
     return [
         'home'  => ['label' => 'Homepage', 'path' => '/', 'tpl' => 'home.html'],
         'guide' => ['label' => 'Panduan 7 Bab (Free Guide)', 'path' => '/panduan-digital-branding-7bab/', 'tpl' => 'guide.html'],
@@ -36,6 +36,33 @@ function mbi_pages() {
         'blog'  => ['label' => 'Blog (halaman daftar artikel)', 'path' => '/blog/', 'tpl' => null],
     ];
 }
+/* Halaman baru otomatis: setiap folder di root situs yang berisi index.html / index.htm / index.php
+   dan belum terdaftar akan muncul di Admin → SEO dan masuk sitemap (kecuali bertanda noindex). */
+function mbi_auto_pages() {
+    static $c = null;
+    if ($c !== null) return $c;
+    $c = [];
+    $skip = ['admin', 'api', 'inc', 'tpl', 'tools', 'uploads', 'blog', 'cgi-bin', 'assets', 'css', 'js', 'img', 'images', 'fonts', 'node_modules', 'vendor'];
+    $known = [];
+    foreach (mbi_pages_base() as $d) $known[] = trim($d['path'], '/');
+    foreach ((array)glob(mbi_root() . '/*', GLOB_ONLYDIR) as $dir) {
+        $slug = basename($dir);
+        if (!preg_match('/^[a-z0-9][a-z0-9-]*$/', $slug) || in_array($slug, $skip, true) || in_array($slug, $known, true)) continue;
+        $file = '';
+        foreach (['index.html', 'index.htm', 'index.php'] as $n) { if (is_file($dir . '/' . $n)) { $file = $dir . '/' . $n; break; } }
+        if ($file === '') continue;
+        $label = ucwords(str_replace('-', ' ', $slug)); $desc = ''; $noindex = 0;
+        if (substr($file, -4) !== '.php') {
+            $html = (string)@file_get_contents($file, false, null, 0, 65536);
+            if (preg_match('#<title[^>]*>(.*?)</title>#is', $html, $m)) { $t = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8')); if ($t !== '') $label = $t; }
+            if (preg_match('#<meta[^>]+name=["\']description["\'][^>]*>#i', $html, $m) && preg_match('#content=["\']([^"\']*)["\']#i', $m[0], $mm)) $desc = trim(html_entity_decode($mm[1], ENT_QUOTES, 'UTF-8'));
+            if (preg_match('#<meta[^>]+name=["\']robots["\'][^>]*>#i', $html, $m) && stripos($m[0], 'noindex') !== false) $noindex = 1;
+        }
+        $c['auto-' . $slug] = ['label' => $label, 'path' => '/' . $slug . '/', 'tpl' => null, 'auto' => true, 'file' => $file, 'detected_description' => $desc, 'detected_noindex' => $noindex];
+    }
+    return $c;
+}
+function mbi_pages() { return array_merge(mbi_pages_base(), mbi_auto_pages()); }
 function mbi_seo_defaults() {
     $desc = 'Konsultan digital branding untuk owner bisnis: cek, perbaiki, dan jalankan agar bisnis mudah ditemukan di Google, media sosial, dan AI, lalu dipilih pembeli.';
     $img = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEge_aKX-yp3v9yvEpkUwlohn3_2S9bC_psBv_i8L6YU6_Q5EqthIufGgpWsCerRfNMKb0axwUE5B_mKbW65XTImq6DrKAmKZSkL8_JCLEaaFRXanjAIQK3siW8TvAnfcwUiHW4mIjoQyXmW5Oe-9vAvhydomGRZJj3GHsAPbu44PJgZOLbz672mGgSbejcB/w1600/panduang%20branding%20digital%20mediabranding.id.JPG';
@@ -89,6 +116,10 @@ function mbi_seo_get() {
     $out = ['global' => array_replace($def['global'], isset($s['global']) && is_array($s['global']) ? $s['global'] : []), 'pages' => []];
     foreach ($def['pages'] as $k => $d) {
         $out['pages'][$k] = array_replace($d, isset($s['pages'][$k]) && is_array($s['pages'][$k]) ? $s['pages'][$k] : []);
+    }
+    foreach (mbi_auto_pages() as $k => $d) { // halaman otomatis: judul dan noindex dibaca dari file halaman
+        $keep = isset($s['pages'][$k]['in_sitemap']) ? (int)!empty($s['pages'][$k]['in_sitemap']) : 1;
+        $out['pages'][$k] = array_replace($def['pages']['home'], ['title' => $d['label'], 'description' => $d['detected_description'], 'noindex' => $d['detected_noindex'], 'in_sitemap' => $keep]);
     }
     return $c = $out;
 }

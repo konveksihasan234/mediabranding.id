@@ -348,6 +348,7 @@ function mbi_sitemap_xml() {
             if ($k === 'blog' && !$live) continue;
             $m = $seoMtime;
             if ($def['tpl']) { $f = mbi_root() . '/tpl/' . $def['tpl']; if (is_file($f)) $m = max($m, filemtime($f)); }
+            if (!empty($def['auto']) && is_file($def['file'])) $m = filemtime($def['file']);
             if ($k === 'blog' && $live) $m = max($m, mbi_post_ts($live[0]));
             $loc = $pg['canonical'] !== '' ? $pg['canonical'] : mbi_base() . $def['path'];
             $urls[] = ['loc' => $loc, 'lastmod' => $m ? date('Y-m-d', $m) : '', 'image' => $pg['og_image']];

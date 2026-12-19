@@ -40,8 +40,9 @@ function mbi_adm_seo_post() {
     $ar = strtoupper(mbi_in($G, 'org_area', 2)); $g['org_area'] = preg_match('/^[A-Z]{2}$/', $ar) ? $ar : 'ID';
     $g['author_name'] = mbi_in($G, 'author_name', 80) ?: $cur['global']['author_name'];
     $pages = [];
-    foreach (array_keys(mbi_pages()) as $k) {
+    foreach (mbi_pages() as $k => $defp) {
         $in = isset($P[$k]) && is_array($P[$k]) ? $P[$k] : [];
+        if (!empty($defp['auto'])) { $pages[$k] = ['in_sitemap' => !empty($in['in_sitemap']) ? 1 : 0]; continue; }
         $pages[$k] = ['title' => mbi_in($in, 'title', 120), 'description' => mbi_in($in, 'description', 320), 'og_title' => mbi_in($in, 'og_title', 120),
             'og_description' => mbi_in($in, 'og_description', 320), 'og_image' => mbi_in_url($in, 'og_image'), 'canonical' => mbi_in_url($in, 'canonical', false),
             'noindex' => !empty($in['noindex']) ? 1 : 0, 'in_sitemap' => !empty($in['in_sitemap']) ? 1 : 0];
@@ -91,7 +92,14 @@ function mbi_adm_seo_view() {
       <textarea id="f_rx" name="g[robots_extra]" rows="3" placeholder="Disallow: /uploads/privat/"><?= h($g['robots_extra']) ?></textarea>
       <p class="hint">Aturan bawaan sudah memblokir <code>/admin/</code> dan <code>/api/</code>. Sitemap otomatis di <a href="/sitemap.xml" target="_blank">/sitemap.xml</a>, robots di <a href="/robots.txt" target="_blank">/robots.txt</a>.</p>
     </div>
-    <?php foreach (mbi_pages() as $k => $def): $pg = $s['pages'][$k]; ?>
+    <?php foreach (mbi_pages() as $k => $def): $pg = $s['pages'][$k]; if (!empty($def['auto'])): ?>
+    <div class="card">
+      <h2><?= h($def['label']) ?> <small class="mute" style="font-weight:400"><?= h($def['path']) ?></small></h2>
+      <p class="hint" style="margin-top:0">Halaman baru terdeteksi otomatis. Judul, deskripsi, dan noindex dibaca dari file halamannya sendiri, jadi ubahnya di file itu.</p>
+      <p style="margin:0 0 8px"><b>Judul terbaca:</b> <?= h($def['label']) ?><br><b>Deskripsi terbaca:</b> <?= $pg['description'] !== '' ? h($pg['description']) : '<span class="mute">(belum ada meta description)</span>' ?><br><b>noindex:</b> <?= $pg['noindex'] ? 'ya (tidak masuk sitemap)' : 'tidak' ?></p>
+      <p style="margin:0"><label style="display:inline;font-weight:400"><input type="checkbox" name="p[<?= h($k) ?>][in_sitemap]" value="1"<?= $pg['in_sitemap'] ? ' checked' : '' ?>> Masukkan ke sitemap</label></p>
+    </div>
+    <?php continue; endif; ?>
     <div class="card" data-page="<?= h($k) ?>">
       <h2><?= h($def['label']) ?> <small class="mute" style="font-weight:400"><?= h($def['path']) ?></small></h2>
       <div class="grid2">
