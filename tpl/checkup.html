@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--MBI_SEO-->
+<meta name="robots" content="noindex,nofollow">
+<!--/MBI_SEO-->
+<title>Business Digital Checkup | Media Branding ID</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f6ff; --bg2:#efecff; --panel:#ffffff; --line:#e1dcf7; --ink:#14184a; --muted:#5d6190;
+  --cyan:#2546e6; --blue:#7a2cf2; --glow:rgba(122,44,242,.16); --on-accent:#ffffff; --spark:#ffc21a;
+  --s1:#e0344f; --s1-bg:#fde7eb; --s2:#b97900; --s2-bg:#fff2cc; --s3:#16935c; --s3-bg:#ddf4e8;
+  --grid:rgba(90,70,200,.07);
+  --f-display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+.grad{position:relative;white-space:nowrap}
+.grad::after{content:"";position:absolute;left:4%;right:4%;bottom:-.06em;height:.12em;border-radius:99px;background:var(--spark)}
+.bab-head .no,.btn{background:linear-gradient(90deg,var(--cyan),var(--blue))!important}
+.hero h1{font-weight:800}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:radial-gradient(var(--grid) 1px,transparent 1px),radial-gradient(1200px 500px at 85% -10%,var(--glow),transparent 70%);
+  background-size:22px 22px,100% 100%;background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:800px;margin:0 auto;padding-block:32px 72px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.hero h1{font-size:clamp(36px,7.5vw,60px);font-weight:800;letter-spacing:-.03em}
+.hero .lead{max-width:58ch;color:var(--muted);font-size:17px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel-h{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.legend div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;font-size:14px;border:1px solid transparent}
+.legend b{font-family:var(--f-mono);font-size:22px}
+.l1{background:var(--s1-bg)}.l1 b{color:var(--s1)}
+.l2{background:var(--s2-bg)}.l2 b{color:var(--s2)}
+.l3{background:var(--s3-bg)}.l3 b{color:var(--s3)}
+.rules{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.ident{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:600}
+.field label i{font-style:normal;color:var(--s1)}
+.field input{font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);width:100%}
+.field input:focus-visible{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px var(--glow)}
+.field.err input{border-color:var(--s1)}
+.field small{font-size:12px;color:var(--muted)}
+.field.err small{color:var(--s1)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.strip{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;background:color-mix(in srgb,var(--panel) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.strip .count{font-family:var(--f-mono);font-weight:700;font-size:14px;white-space:nowrap;color:var(--cyan)}
+.bar{flex:1;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;min-width:60px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .35s}
+.strip .score{font-family:var(--f-mono);font-size:14px;color:var(--muted);white-space:nowrap}
+.bab{display:flex;flex-direction:column;gap:12px}
+.bab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bab-head .no{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--on-accent);background:var(--cyan);padding:3px 8px;border-radius:6px}
+.bab-head h2{font-size:23px;font-weight:700}
+.bab-head .sub{margin-left:auto;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.bab-note{font-size:14px;color:var(--muted);max-width:62ch}
+.qs{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.q{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);transition:background .15s}
+.q:first-child{border-top:0}
+.q:hover{background:var(--bg2)}
+.q .id{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.q .text{min-width:0;font-size:15px}
+.star{color:var(--s2);font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{font:inherit;font-family:var(--f-mono);font-weight:700;font-size:15px;width:44px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--muted);cursor:pointer;transition:all .15s}
+.seg button:hover{border-color:var(--cyan);color:var(--ink)}
+.seg button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--glow);border-color:var(--cyan)}
+.seg button[aria-pressed="true"][data-v="1"]{background:var(--s1-bg);color:var(--s1);border-color:var(--s1)}
+.seg button[aria-pressed="true"][data-v="2"]{background:var(--s2-bg);color:var(--s2);border-color:var(--s2)}
+.seg button[aria-pressed="true"][data-v="3"]{background:var(--s3-bg);color:var(--s3);border-color:var(--s3)}
+.q.todo .id{color:var(--s1);font-weight:700}
+.result{display:flex;flex-direction:column;gap:20px;border-color:color-mix(in srgb,var(--cyan) 40%,var(--line));box-shadow:0 0 0 1px var(--glow),0 20px 60px -30px var(--glow)}
+.total{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.gauge{width:128px;height:128px;flex:none}
+.gauge text{font-family:var(--f-mono);fill:var(--ink)}
+.total .verdict{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
+.pill{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.babs{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:170px 1fr 56px;gap:12px;align-items:center;font-size:14px}
+.brow .name{min-width:0}
+.brow .val{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.brow .bar{height:10px}
+.brow .bar i{transition:width .35s}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;color:var(--on-accent);
+  background:linear-gradient(90deg,var(--cyan),var(--blue));text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.status{font-size:14px;color:var(--muted)}
+.status.ok{color:var(--s3)} .status.bad{color:var(--s1)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--cyan);margin-top:2px;flex:none}
+.offer{border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--cyan) 14%,var(--panel)),color-mix(in srgb,var(--blue) 18%,var(--panel)));border:1px solid var(--line)}
+.offer h2{font-size:28px}
+.offer .price{font-family:var(--f-mono);font-size:18px;font-weight:700;color:var(--ink)}
+.otab{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.otab th{text-align:left;padding:11px 14px;color:#fff;font-family:var(--f-display);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--blue));white-space:normal}
+.otab td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:middle;white-space:normal;color:var(--muted)}
+.otab td:first-child{width:36%;font-weight:700;color:var(--ink);border-right:1px solid var(--line)}
+.otab .ck{color:var(--cyan);font-weight:800;margin-right:8px}
+.ktab td:first-child{width:22%;text-align:center;font-family:var(--f-mono);font-size:15px}
+.ktab tr.on td{background:var(--bg2);color:var(--ink)}
+.ktab tr.on td:first-child{color:var(--cyan)}
+.ktab tr.on td:last-child::after{content:" ← skor Anda";font-weight:700;color:var(--blue)}
+.btn.ghost{background:var(--panel)!important;color:var(--cyan);border:1px solid var(--cyan)}
+.after{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--panel);border:1px dashed var(--blue)}
+.after p{font-size:14px}
+/* PDF report (dirender di luar layar, ditangkap jadi PDF) */
+#reportHost{position:absolute;left:-10000px;top:0;width:794px;pointer-events:none}
+#report{width:794px;background:#fff;color:#14184a;font-family:var(--f-body);font-size:12px;line-height:1.45}
+.rp-head{background:linear-gradient(90deg,#2546e6,#7a2cf2);color:#fff;padding:26px 36px 22px}
+.rp-head small{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
+.rp-head h1{font-size:26px;font-weight:800;margin:4px 0 0;color:#fff}
+.rp-body{padding:22px 36px 30px;display:flex;flex-direction:column;gap:16px}
+.rp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:11px}
+.rp-meta span{display:block;color:#5d6190;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em}
+.rp-meta b{font-size:12px}
+.rp-score{display:flex;gap:18px;align-items:center;border:1px solid #e1dcf7;border-radius:10px;padding:14px 16px;background:#f7f6ff}
+.rp-num{font-size:40px;font-weight:800;line-height:1;color:#2546e6;font-family:var(--f-display)}
+.rp-num small{font-size:14px;color:#5d6190;font-weight:600}
+.rp-pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.rp-t{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+.rp-t th{background:linear-gradient(90deg,#2546e6,#7a2cf2);color:#fff;text-align:left;padding:7px 10px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.rp-t td{padding:6px 10px;border-bottom:1px solid #e1dcf7;vertical-align:middle;white-space:normal}
+#report *{max-width:100%}
+.rp-t td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+.rp-bar{height:7px;background:#efecff;border-radius:99px;overflow:hidden;width:150px}
+.rp-bar i{display:block;height:100%;border-radius:99px}
+.rp-cta{border-radius:10px;padding:14px 16px;background:linear-gradient(135deg,#eef1ff,#f3eaff);border:1px solid #e1dcf7;display:flex;flex-direction:column;gap:6px}
+.rp-foot{font-size:9.5px;color:#5d6190;text-align:center;font-family:var(--f-mono)}
+footer{font-size:13px;color:var(--muted);text-align:center;font-family:var(--f-mono)}
+@media (max-width:520px){.otab td:first-child{width:42%}}
+@media (max-width:680px){
+  .legend,.ident{grid-template-columns:1fr}
+  .q{grid-template-columns:34px 1fr;row-gap:10px}
+  .q .seg{grid-column:2}
+  .brow{grid-template-columns:120px 1fr 48px}
+  .bab-head .sub{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="hero">
+    <span class="tag">Media Branding ID · by Alifannur Al Azhar</span>
+    <h1>Business <span class="grad">Digital</span> Checkup</h1>
+    <p class="lead">42 poin untuk melihat apakah aset digital bisnis Anda benar-benar bekerja mendukung penjualan. Hasil, skor per bab, dan daftar PR muncul otomatis.</p>
+    <div class="meta"><span class="chip">42 poin</span><span class="chip">7 bab</span><span class="chip">± 10 menit</span><span class="chip">skor maks 126</span></div>
+  </header>
+
+  <section class="panel" aria-labelledby="cara">
+    <h3 id="cara" class="panel-h">Cara menilai</h3>
+    <div class="legend">
+      <div class="l1"><b>1</b>Belum ada atau belum dikerjakan.</div>
+      <div class="l2"><b>2</b>Ragu. Sudah ada sebagian, belum konsisten.</div>
+      <div class="l3"><b>3</b>Yakin sudah. Dikerjakan dan sudah dicek sendiri.</div>
+    </div>
+    <ol class="rules">
+      <li>Pilih 3 hanya jika sudah Anda cek sendiri, bukan sekadar merasa.</li>
+      <li>Poin bertanda <span class="star">★</span> yang tidak relevan untuk bisnis Anda (misalnya marketplace untuk bisnis jasa), beri nilai 3.</li>
+      <li>Bab 3: lakukan pencariannya dulu. 1 = tidak muncul, 2 = muncul tapi kurang tepat atau sulit ditemukan, 3 = muncul dan tepat.</li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="idt">
+    <h3 id="idt" class="panel-h">Data bisnis</h3>
+    <div class="ident">
+      <div class="field" id="w-bisnis"><label for="f-bisnis">Nama bisnis <i>*</i></label><input id="f-bisnis" autocomplete="organization" placeholder="contoh: Konveksi Maju Jaya"></div>
+      <div class="field" id="w-kontak"><label for="f-kontak">Nomor WhatsApp Anda <i>*</i></label><input id="f-kontak" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx"><small>Untuk mengirim pembahasan hasil checkup Anda.</small></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
+  </section>
+
+  <div class="strip" role="status" aria-live="polite">
+    <span class="count" id="count">0/42</span>
+    <span class="bar"><i id="prog"></i></span>
+    <span class="score" id="liveScore">skor –</span>
+  </div>
+
+  <div id="babs" style="display:flex;flex-direction:column;gap:34px"></div>
+
+  <section class="panel result" id="hasil" aria-labelledby="hasilT">
+    <span class="tag">Hasil checkup</span>
+    <div class="total">
+      <svg class="gauge" viewBox="0 0 128 128" aria-hidden="true">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2546e6"/><stop offset="1" stop-color="#7a2cf2"/></linearGradient></defs>
+        <circle cx="64" cy="64" r="54" fill="none" stroke="#e1dcf7" stroke-width="10"/>
+        <circle id="gArc" cx="64" cy="64" r="54" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 64 64)" style="transition:stroke-dashoffset .5s"/>
+        <text id="gNum" x="64" y="66" text-anchor="middle" font-size="30" font-weight="700">–</text>
+        <text x="64" y="88" text-anchor="middle" font-size="11" style="fill:var(--muted)">/ 126</text>
+      </svg>
+      <div class="verdict">
+        <span class="pill" id="tPill" style="background:var(--bg2);color:var(--muted)">Belum lengkap</span>
+        <h2 id="hasilT" style="font-size:22px">Isi semua 42 poin untuk melihat hasil</h2>
+        <p id="tText" class="status">Poin yang belum diisi ditandai merah di nomor soalnya.</p>
+      </div>
+    </div>
+    <div class="babs" id="babBars"></div>
+    <table class="otab ktab">
+      <thead><tr><th style="text-align:center">Skor</th><th>Kesimpulan hasil</th></tr></thead>
+      <tbody>
+        <tr data-band="low"><td>42–71</td><td>Fondasi belum kuat. Aset digital ada, tapi belum bekerja sebagai pendukung penjualan.</td></tr>
+        <tr data-band="mid"><td>72–100</td><td>Sudah berjalan, belum maksimal. Ada fondasi, tapi masih banyak celah yang menahan hasil.</td></tr>
+        <tr data-band="high"><td>101–126</td><td>Terkelola dengan baik. Fokus bergeser ke menyempurnakan dan menjaga konsistensi.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="offer" aria-labelledby="offerT">
+    <span class="tag">Audit dan konsultasi 1:1</span>
+    <h2 id="offerT">Bahas hasil checkup Anda bersama saya</h2>
+    <table class="otab">
+      <thead><tr><th colspan="2">Yang Anda dapatkan</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ck">✓</span>Audit kondisi nyata</td><td>Aset digital bisnis Anda dicek langsung sebelum sesi</td></tr>
+        <tr><td><span class="ck">✓</span>Pembahasan hasil checkup</td><td>Mana yang sudah tepat, mana yang berbeda dari kenyataan</td></tr>
+        <tr><td><span class="ck">✓</span>Sesi 2 jam online</td><td>Diskusi langsung, bisa bertanya apa saja seputar hasil audit</td></tr>
+        <tr><td><span class="ck">✓</span>Peta prioritas</td><td>3–5 hal yang dikerjakan lebih dulu, lengkap dengan alasannya</td></tr>
+        <tr><td><span class="ck">✓</span>Ringkasan tertulis</td><td>Bisa dibawa pulang dan dibagikan ke tim</td></tr>
+        <tr><td><span class="ck">✓</span>Arahan pengerjaan</td><td>Cocok dikerjakan tim sendiri atau freelancer, plus daftar tugasnya</td></tr>
+        <tr><td><span class="ck">✓</span>Tanya jawab WhatsApp</td><td>7 hari setelah sesi, seputar hasil audit</td></tr>
+      </tbody>
+    </table>
+    <table class="otab">
+      <thead><tr><th colspan="2">Untuk siapa</th></tr></thead>
+      <tbody>
+        <tr><td>Cocok</td><td>Owner yang ingin arahan sesuai kondisi bisnisnya, atau paham masalahnya tapi tidak punya waktu menyusun langkahnya</td></tr>
+        <tr><td>Belum perlu</td><td>Owner yang sudah bisa membenahi sendiri dari daftar PR di checkup</td></tr>
+      </tbody>
+    </table>
+    <span class="price">Rp490.000 · sekali bayar tanpa kontrak</span>
+    <label class="check" for="f-minat"><input type="checkbox" id="f-minat" checked><span>Saya tertarik <b>Audit &amp; Konsultasi 1:1</b>. Hubungi saya lewat WhatsApp.</span></label>
+    <div class="actions">
+      <button class="btn" id="offerBtn" type="button">Saya Minat</button>
+      <span class="status" id="saveStatus" aria-live="polite"></span>
+    </div>
+    <div class="after" id="afterSend" hidden>
+      <p><b>Langkah berikutnya:</b> unduh PDF hasil checkup Anda, lalu kirim ke WhatsApp kami agar bisa langsung dibahas.</p>
+      <div class="actions">
+        <button class="btn" id="pdfBtn" type="button">Unduh PDF hasil</button>
+        <a class="btn ghost" id="waLink" href="https://wa.link/jz23ut" target="_blank" rel="noopener">Buka WhatsApp kami</a>
+      </div>
+      <span class="status" id="pdfStatus" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div id="reportHost" aria-hidden="true"><div id="report"></div></div>
+
+  <footer>© Media Branding ID · Business Digital Checkup</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const BAB = [
+ {no:1,name:"Konsistensi Brand",q:[
+  "Nama bisnis sama persis di website, Google, media sosial, marketplace, dan platform lain.",
+  "Logo yang sama dipakai di semua platform.",
+  "Bisnis sudah dijelaskan dengan kalimat sederhana dan konsisten (menjual apa dan membantu pelanggan dalam hal apa).",
+  "Alamat bisnis sama dan mudah ditemukan di semua platform.",
+  "Nomor kontak dan email aktif serta sama di semua platform.",
+  "Produk atau jasa yang ditampilkan tidak berbeda atau membingungkan antarplatform.",
+  "Gaya visual (warna, foto, desain) terlihat seragam di semua platform.",
+  "Alasan mengapa pelanggan sebaiknya memilih bisnis Anda sudah dijelaskan dengan jelas."]},
+ {no:2,name:"Aset Digital",q:[
+  "★Website ada, mudah diakses, dan menjadi pusat informasi bisnis yang lengkap.",
+  "Media sosial aktif dan kontennya sesuai dengan produk dan target pasar Anda.",
+  "★Bisnis muncul di Google Maps dengan informasi, foto, jam operasional, dan ulasan yang meyakinkan.",
+  "★Toko di marketplace lengkap dan terkelola dengan baik.",
+  "WhatsApp Business sudah diatur profesional dan pertanyaan pelanggan dilayani dengan baik."]},
+ {no:3,name:"Visibilitas Digital",note:"Lakukan pencariannya dulu sebelum menilai. 1 = tidak muncul, 2 = muncul tapi kurang tepat atau sulit ditemukan, 3 = muncul dan tepat.",q:[
+  "Ketik nama bisnis di Google: muncul dengan informasi yang benar?",
+  "Ketik nama produk atau jasa tanpa nama brand: bisnis Anda muncul tanpa perlu menelusuri terlalu jauh?",
+  "Ketik masalah atau kebutuhan pelanggan (di Google atau AI): ada aset bisnis Anda yang muncul atau menjawabnya?",
+  "Ketik kebutuhan + kota (misalnya “klinik gigi di Kudus”): bisnis Anda muncul?",
+  "Saat brand dan produk dicari, minimal satu aset (website, Maps, media sosial, atau marketplace) muncul?",
+  "★Cari di Google Maps: bisnis muncul dan informasinya meyakinkan?",
+  "Tanyakan ke AI (misalnya “rekomendasi konveksi di Purwokerto”): bisnis Anda disebut dan dijelaskan dengan benar?"]},
+ {no:4,name:"Informasi Bisnis",q:[
+  "Produk atau jasa yang Anda tawarkan bisa dipahami dalam beberapa detik.",
+  "★Harga atau kisaran harga ditampilkan (atau ada petunjuk cara mendapat penawaran).",
+  "Cara membeli atau memakai jasa Anda dijelaskan langkah demi langkah.",
+  "Cara menghubungi bisnis mudah ditemukan tanpa mencari lama.",
+  "Jam operasional tertulis jelas di semua platform.",
+  "Informasi yang dibutuhkan sebelum membeli (varian, menu, layanan, bahan, proses, atau waktu pengerjaan) sudah tersedia.",
+  "Informasi penting (harga, jam, cara pesan) sama di semua platform."]},
+ {no:5,name:"Kepercayaan",q:[
+  "Ada review nyata yang mudah dilihat calon pelanggan (screenshot chat, video, ulasan Google, atau ulasan marketplace).",
+  "Rating di Google atau marketplace terlihat dan cukup baik.",
+  "Testimoni pelanggan dikumpulkan dan ditampilkan.",
+  "★Untuk bisnis jasa atau B2B: hasil kerja nyata (portofolio) ditampilkan.",
+  "Foto dan video yang dipakai asli (produk, tempat, proses, hasil), bukan hanya gambar stok.",
+  "Bisnis Anda disebut di platform pihak lain (artikel, blog, kolaborasi, influencer, atau media)."]},
+ {no:6,name:"Konten & Informasi",q:[
+  "Konten media sosial relevan dengan target pasar dan beragam (edukasi, proses, hasil, promosi).",
+  "Ada artikel yang menjawab pertanyaan yang sering dicari orang (di website sendiri atau pihak lain).",
+  "Ada konten yang menjelaskan manfaat, perbedaan, dan cara memilih produk atau jasa Anda.",
+  "Ide konten berasal dari pertanyaan dan masalah pelanggan.",
+  "Konten menunjukkan keahlian Anda, bukan hanya mengaku ahli.",
+  "Konten dan informasi di aset digital diperbarui secara rutin."]},
+ {no:7,name:"Alur Calon Pelanggan",q:[
+  "Bisnis Anda bisa ditemukan dari berbagai arah pencarian (Google, AI, media sosial, Maps), bukan hanya satu.",
+  "Saat calon pelanggan membandingkan bisnis Anda dengan pesaing lewat media digital, bisnis Anda terlihat lebih jelas dan meyakinkan.",
+  "Alasan utama orang harus memilih bisnis Anda terlihat jelas dan sama di semua aset digital."]}
+];
+const LABELS = {std:["Belum","Ragu","Yakin"], b3:["Tidak muncul","Kurang tepat","Muncul & tepat"]};
+const BANDS = [
+  {key:"low",min:42,max:71,tag:"Fondasi belum kuat",col:"s1",head:"Fondasi belum kuat",text:"Aset digital ada, tapi belum bekerja sebagai pendukung penjualan."},
+  {key:"mid",min:72,max:100,tag:"Sudah berjalan",col:"s2",head:"Sudah berjalan, belum maksimal",text:"Ada fondasi, tapi masih banyak celah yang menahan hasil."},
+  {key:"high",min:101,max:126,tag:"Terkelola baik",col:"s3",head:"Terkelola dengan baik",text:"Fokus bergeser ke penyempurnaan dan menjaga konsistensi."}
+];
+const bandOf = t=>BANDS.find(b=>t>=b.min&&t<=b.max);
+
+const ITEMS = []; BAB.forEach(b=>b.q.forEach((t,i)=>{const star=t.startsWith("★");ITEMS.push({id:b.no+"."+(i+1),bab:b.no,star,text:star?t.slice(1):t});}));
+const answers = {};
+try{ Object.assign(answers, JSON.parse(localStorage.getItem("dc-answers")||"{}")); }catch(e){}
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let saved=false, triedSave=false;
+
+$("#babs").innerHTML = BAB.map(b=>{
+  const lab = b.no===3?LABELS.b3:LABELS.std;
+  return `<section class="bab" aria-labelledby="bab${b.no}">
+    <div class="bab-head"><span class="no">BAB ${b.no}</span><h2 id="bab${b.no}">${b.name}</h2><span class="sub" id="sub${b.no}">0/${b.q.length*3}</span></div>
+    ${b.note?`<p class="bab-note">${b.note}</p>`:""}
+    <div class="qs">${ITEMS.filter(it=>it.bab===b.no).map(it=>{const k=it.id.replace(".","-");return `
+      <div class="q" id="q-${k}">
+        <span class="id">${it.id}</span>
+        <span class="text">${it.star?'<span class="star" title="Beri 3 jika tidak relevan">★ </span>':""}${esc(it.text)}</span>
+        <span class="seg" role="group" aria-label="Nilai poin ${it.id}">
+          ${[1,2,3].map(v=>`<button type="button" id="b-${k}-${v}" data-q="${it.id}" data-v="${v}" title="${lab[v-1]}" aria-pressed="false">${v}</button>`).join("")}
+        </span>
+      </div>`;}).join("")}</div>
+  </section>`;}).join("");
+$("#babBars").innerHTML = BAB.map(b=>`<div class="brow"><span class="name">Bab ${b.no} · ${b.name}</span><span class="bar"><i id="bb${b.no}"></i></span><span class="val" id="bv${b.no}">–/${b.q.length*3}</span></div>`).join("");
+
+document.addEventListener("click",e=>{
+  const btn = e.target.closest(".seg button"); if(!btn) return;
+  const q = btn.dataset.q, v = +btn.dataset.v;
+  if(answers[q]===v) delete answers[q]; else answers[q]=v;
+  try{ localStorage.setItem("dc-answers", JSON.stringify(answers)); }catch(err){}
+  update();
+});
+["bisnis","kontak"].forEach(k=>{
+  const el = $("#f-"+k);
+  try{ el.value = localStorage.getItem("dc-"+k)||""; }catch(e){}
+  el.addEventListener("input",()=>{ try{localStorage.setItem("dc-"+k,el.value)}catch(e){}; update(); });
+});
+
+const val = id=>((($("#f-"+id))||{}).value||"").trim();
+const normWA = s=>{let d=String(s||"").replace(/\D/g,""); if(d.startsWith("0")) d="62"+d.slice(1); else if(d.startsWith("8")) d="62"+d; return d;};
+const waOK = s=>/^628\d{7,12}$/.test(normWA(s));
+
+function calc(){
+  const done = ITEMS.filter(it=>answers[it.id]).length;
+  const total = ITEMS.reduce((s,it)=>s+(answers[it.id]||0),0);
+  const perBab = {}; BAB.forEach(b=>{const its=ITEMS.filter(i=>i.bab===b.no);perBab[b.no]={score:its.reduce((s,i)=>s+(answers[i.id]||0),0),max:its.length*3,done:its.every(i=>answers[i.id])};});
+  const complete = done===ITEMS.length;
+  return {done,total,perBab,complete,band:complete?bandOf(total):null};
+}
+function missingFields(){
+  const m=[]; if(!val("bisnis")) m.push("bisnis"); if(!waOK(val("kontak"))) m.push("kontak"); return m;
+}
+const ratioCol = r=>r<.57?"var(--s1)":r<.8?"var(--s2)":"var(--s3)";
+
+function update(){
+  const r = calc();
+  ITEMS.forEach(it=>{const k=it.id.replace(".","-");[1,2,3].forEach(v=>$("#b-"+k+"-"+v).setAttribute("aria-pressed",answers[it.id]===v?"true":"false"));});
+  $("#count").textContent = r.done+"/42";
+  $("#prog").style.width = (r.done/42*100)+"%";
+  $("#liveScore").textContent = r.done?("skor "+r.total):"skor –";
+  BAB.forEach(b=>{
+    const p=r.perBab[b.no];
+    $("#sub"+b.no).textContent = p.score+"/"+p.max;
+    $("#bb"+b.no).style.width = (p.score/p.max*100)+"%";
+    $("#bb"+b.no).style.background = p.done?ratioCol(p.score/p.max):"var(--muted)";
+    $("#bv"+b.no).textContent = (p.done?p.score:"–")+"/"+p.max;
+  });
+  const arc = $("#gArc");
+  if(r.complete){
+    $("#gNum").textContent = r.total;
+    arc.style.strokeDashoffset = 339.3*(1-r.total/126);
+    $("#tPill").textContent = r.band.tag;
+    $("#tPill").style.background = "var(--"+r.band.col+"-bg)"; $("#tPill").style.color = "var(--"+r.band.col+")";
+    $("#hasilT").textContent = r.band.head;
+    $("#tText").textContent = r.band.text;
+    document.querySelectorAll(".q.todo").forEach(q=>q.classList.remove("todo"));
+  }else{
+    $("#gNum").textContent = "–"; arc.style.strokeDashoffset = 339.3;
+    $("#tPill").textContent = "Belum lengkap"; $("#tPill").style.background="var(--bg2)"; $("#tPill").style.color="var(--muted)";
+    $("#hasilT").textContent = "Isi "+(42-r.done)+" poin lagi untuk melihat hasil";
+    $("#tText").textContent = "Poin yang belum diisi ditandai merah di nomor soalnya.";
+    ITEMS.forEach(it=>$("#q-"+it.id.replace(".","-")).classList.toggle("todo", r.done>0 && !answers[it.id]));
+  }
+  document.querySelectorAll(".ktab tr[data-band]").forEach(tr=>tr.classList.toggle("on", !!r.band && tr.dataset.band===r.band.key));
+  const miss = missingFields();
+  ["bisnis","kontak"].forEach(k=>$("#w-"+k).classList.toggle("err", triedSave && miss.includes(k)));
+  const st = $("#saveStatus");
+  if(saved){ $("#offerBtn").disabled=true; return; }
+  st.className="status";
+  if(!r.complete) st.textContent = "Lengkapi 42 poin untuk mengirim hasil.";
+  else if(miss.length) st.textContent = "Isi nama bisnis dan nomor WhatsApp yang valid di bagian Data bisnis.";
+  else st.textContent = "";
+}
+
+async function send(){
+  const r = calc(), os = $("#saveStatus");
+  if(saved) return;
+  if(!r.complete){
+    const first = ITEMS.find(i=>!answers[i.id]); update();
+    os.className = "status bad"; os.textContent = "Lengkapi "+(42-r.done)+" poin lagi, lalu kirim hasil.";
+    if(first) $("#q-"+first.id.replace(".","-")).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  triedSave = true;
+  const miss = missingFields();
+  if(miss.length){ update(); os.className="status bad"; os.textContent="Lengkapi data yang ditandai merah, lalu kirim lagi."; $("#f-"+miss[0]).focus(); return; }
+  const btn = $("#offerBtn"); btn.disabled = true; os.className="status"; os.textContent = "Mengirim…";
+  const doc = {bisnis:val("bisnis").slice(0,120),kontak:normWA(val("kontak")),minat:$("#f-minat").checked,website:$("#f-website").value,jawaban:Object.fromEntries(ITEMS.map(i=>[i.id,answers[i.id]]))};
+  try{
+    const res = await fetch("/api/checkup.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(doc)});
+    const j = await res.json().catch(()=>({}));
+    if(!res.ok||!j.ok) throw new Error(res.status===429?"rate":"fail");
+    saved = true; os.className="status ok";
+    os.textContent = doc.minat?"Terkirim. Kami akan menghubungi Anda lewat WhatsApp.":"Terkirim. Terima kasih, hasil Anda sudah tercatat.";
+    btn.textContent = "Terkirim ✓";
+    $("#afterSend").hidden = false; $("#afterSend").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){
+    os.className="status bad";
+    os.textContent = e.message==="rate" ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." : "Hasil belum terkirim karena gangguan sementara. Coba lagi sebentar.";
+    btn.disabled = false;
+  }
+}
+$("#offerBtn").addEventListener("click",send);
+
+/* ===== PDF hasil ===== */
+const WA_LINK = "https://wa.link/jz23ut";
+const WA_LABEL = "Media Branding ID";
+function buildReport(){
+  const r = calc(), b = r.band;
+  const col = {s1:["#e0344f","#fde7eb"],s2:["#b97900","#fff2cc"],s3:["#16935c","#ddf4e8"]};
+  const rc = x=>x<.57?"#e0344f":x<.8?"#e3a008":"#16935c";
+  const tgl = new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  $("#report").innerHTML = `
+  <div class="rp-head"><small>Media Branding ID · Hasil Business Digital Checkup</small><h1>${esc(val("bisnis")||"Bisnis Anda")}</h1></div>
+  <div class="rp-body">
+    <div class="rp-meta">
+      <div><span>WhatsApp</span><b>${esc(val("kontak")?"+"+normWA(val("kontak")):"-")}</b></div>
+      <div><span>Tanggal</span><b>${tgl}</b></div>
+      <div><span>Minat audit</span><b>${$("#f-minat").checked?"Ya":"Tidak"}</b></div>
+    </div>
+    <div class="rp-score">
+      <div class="rp-num">${r.total}<small> /126</small></div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span class="rp-pill" style="color:${col[b.col][0]};background:${col[b.col][1]}">${b.tag}</span>
+        <b style="font-size:15px">${b.head}</b><span style="color:#5d6190">${b.text}</span>
+      </div>
+    </div>
+    <table class="rp-t"><colgroup><col style="width:70px"><col><col style="width:180px"><col style="width:70px"><col style="width:56px"></colgroup><thead><tr><th>Bab</th><th>Aspek</th><th></th><th style="text-align:right">Skor</th><th style="text-align:right">%</th></tr></thead><tbody>
+      ${BAB.map(bb=>{const p=r.perBab[bb.no],x=p.score/p.max;return `<tr><td>Bab ${bb.no}</td><td><b>${bb.name}</b></td><td><div class="rp-bar"><i style="width:${x*100}%;background:${rc(x)}"></i></div></td><td class="n">${p.score}/${p.max}</td><td class="n">${Math.round(x*100)}%</td></tr>`;}).join("")}
+    </tbody></table>
+    <table class="rp-t"><colgroup><col style="width:110px"><col></colgroup><thead><tr><th style="text-align:center">Skor</th><th>Kesimpulan hasil</th></tr></thead><tbody>
+      ${BANDS.map(z=>{const on=z.key===b.key;return `<tr style="${on?"background:#efecff":""}"><td style="text-align:center;font-family:var(--f-mono);font-weight:700;${on?"color:#2546e6":""}">${z.min}–${z.max}</td><td style="${on?"font-weight:700":"color:#5d6190"}">${z.head}. ${z.text}${on?' <span style="color:#7a2cf2">← skor Anda</span>':""}</td></tr>`;}).join("")}
+    </tbody></table>
+    <div class="rp-cta"><b style="font-size:13px">Audit &amp; Konsultasi 1:1 · Rp490.000</b>
+      <span>Audit kondisi nyata, sesi 2 jam online, peta prioritas, ringkasan tertulis, arahan pengerjaan, dan tanya jawab WhatsApp 7 hari.</span>
+      <span>Hubungi kami: <a class="rp-wa" href="${WA_LINK}" style="display:inline-block;margin-top:4px;padding:6px 14px;border-radius:99px;background:#25d366;color:#fff;font-weight:800;text-decoration:none">WhatsApp ${esc(WA_LABEL)}</a></span></div>
+    <div class="rp-foot">© Media Branding ID · Business Digital Checkup</div>
+  </div>`;
+  return $("#report");
+}
+
+async function makePdf(el){
+  const W=794, H=1123, PAD=34, sc=2;
+  const host=$("#reportHost"); host.style.cssText="position:absolute;left:0;top:0;z-index:-1;width:794px";
+  try{
+    await (document.fonts?document.fonts.ready:Promise.resolve());
+    const base=el.getBoundingClientRect().top;
+    const blocks=[...el.querySelectorAll(".rp-head,.rp-meta,.rp-score,.rp-t thead,.rp-t tbody tr,.rp-cta,.rp-foot")]
+      .map(b=>{const r=b.getBoundingClientRect();return {top:r.top-base,bottom:r.bottom-base};});
+    const links=[...el.querySelectorAll("a.rp-wa")].map(a=>{const r=a.getBoundingClientRect(),l=el.getBoundingClientRect().left;return {x:r.left-l,top:r.top-base,w:r.width,h:r.height,url:a.href};});
+    const total=el.scrollHeight;
+    const canvas=await html2canvas(el,{scale:sc,backgroundColor:"#ffffff",width:W,windowWidth:W,scrollX:0,scrollY:-window.scrollY,useCORS:true});
+    const cuts=[0]; let start=0, room=H;
+    for(const b of blocks){ if(b.bottom-start>room && b.top>start){ cuts.push(b.top); start=b.top; room=H-PAD; } }
+    cuts.push(total);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({unit:"px",format:[W,H],hotfixes:["px_scaling"],compress:true});
+    for(let i=0;i<cuts.length-1;i++){
+      const y0=cuts[i], h=Math.min(cuts[i+1]-y0, i?H-PAD:H);
+      const pc=document.createElement("canvas"); pc.width=W*sc; pc.height=H*sc;
+      const ctx=pc.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,pc.width,pc.height);
+      ctx.drawImage(canvas,0,y0*sc,W*sc,h*sc,0,(i?PAD:0)*sc,W*sc,h*sc);
+      if(i) pdf.addPage([W,H]);
+      pdf.addImage(pc.toDataURL("image/jpeg",.92),"JPEG",0,0,W,H);
+      for(const k of links){ if(k.top>=y0 && k.top<y0+h){ pdf.link(k.x,k.top-y0+(i?PAD:0),k.w,k.h,{url:k.url}); } }
+    }
+    return pdf.output("blob");
+  }finally{ host.style.cssText=""; }
+}
+$("#pdfBtn").addEventListener("click",async()=>{
+  const st=$("#pdfStatus"), btn=$("#pdfBtn");
+  if(!calc().complete){ st.textContent="Lengkapi 42 poin dulu."; return; }
+  if(!window.html2canvas||!window.jspdf){ st.textContent="Pembuat PDF belum termuat. Muat ulang halaman, lalu coba lagi."; return; }
+  btn.disabled=true; st.textContent="Menyiapkan PDF…";
+  try{
+    const el = buildReport();
+    const name = "Hasil-Digital-Checkup-"+(val("bisnis")||"bisnis").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)+".pdf";
+    const blob = await makePdf(el);
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    st.textContent="PDF tersimpan. Kirim file tersebut lewat tombol WhatsApp.";
+  }catch(e){
+    st.textContent = "PDF belum berhasil dibuat. Coba lagi.";
+  }finally{ btn.disabled=false; }
+});
+
+update();
+</script>
+</body>
+</html>

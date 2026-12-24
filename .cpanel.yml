@@ -2,11 +2,12 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/konvek17/mediabranding.id/
-    - /bin/mkdir -p $DEPLOYPATH/panduan-digital-branding-7bab $DEPLOYPATH/konsultan-digital-branding-marketing $DEPLOYPATH/uploads
+    - /bin/mkdir -p $DEPLOYPATH/panduan-digital-branding-7bab $DEPLOYPATH/konsultan-digital-branding-marketing $DEPLOYPATH/checkup-bisnis-digital-9c4f $DEPLOYPATH/uploads
     - /bin/cp -f index.php blog.php sitemap.php robots.php $DEPLOYPATH
     - /bin/cp -rf admin api inc tpl $DEPLOYPATH
     - /bin/cp -f panduan-digital-branding-7bab/index.php $DEPLOYPATH/panduan-digital-branding-7bab/
     - /bin/cp -f konsultan-digital-branding-marketing/* $DEPLOYPATH/konsultan-digital-branding-marketing/
+    - /bin/cp -f checkup-bisnis-digital-9c4f/index.php $DEPLOYPATH/checkup-bisnis-digital-9c4f/
     - /bin/cp -f favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png ig-icon.png logo.svg alif-al-azhar.webp $DEPLOYPATH
     - /bin/bash tools/install-htaccess.sh $DEPLOYPATH
     - /bin/rm -f $DEPLOYPATH/index.html $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml $DEPLOYPATH/panduan-digital-branding-7bab/index.html $DEPLOYPATH/konsultan-digital-branding-marketing/index.html

@@ -159,7 +159,9 @@ function mbi_render_page($key) {
     $x = mbi_page_seo($key); $pg = $x['page'];
     $desc = $pg['description'] !== '' ? $pg['description'] : $g['default_description'];
     $schema = [];
-    if ($key === 'home') {
+    if ($key === 'checkup') {
+        header('X-Robots-Tag: noindex, nofollow'); // halaman privat: tanpa skema, tanpa indeks
+    } elseif ($key === 'home') {
         $schema[] = mbi_org_schema($desc);
         $faq = mbi_faq_schema($tpl); if ($faq) $schema[] = $faq;
     } else {

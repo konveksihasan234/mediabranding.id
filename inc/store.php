@@ -34,6 +34,7 @@ function mbi_pages_base() {
         'guide' => ['label' => 'Panduan 7 Bab (Free Guide)', 'path' => '/panduan-digital-branding-7bab/', 'tpl' => 'guide.html'],
         'konsultasi' => ['label' => 'Konsultasi Digital Branding', 'path' => '/konsultan-digital-branding-marketing/', 'tpl' => 'consult.html'],
         'blog'  => ['label' => 'Blog (halaman daftar artikel)', 'path' => '/blog/', 'tpl' => null],
+        'checkup' => ['label' => 'Business Digital Checkup (privat, tautan langsung)', 'path' => '/checkup-bisnis-digital-9c4f/', 'tpl' => 'checkup.html'],
     ];
 }
 /* Halaman baru otomatis: setiap folder di root situs yang berisi index.html / index.htm / index.php
@@ -99,6 +100,11 @@ function mbi_seo_defaults() {
             'konsultasi' => array_replace($page, [
                 'title' => 'Konsultan Digital Branding & Marketing | Alif Al Azhar',
                 'description' => 'Konsultasi digital branding dan marketing untuk pemilik bisnis bersama Alif Al Azhar: online Rp300.000 atau offline Rp650.000, bayar setelah sesi.',
+            ]),
+            'checkup' => array_replace($page, [
+                'title' => 'Business Digital Checkup | Media Branding ID',
+                'description' => 'Checkup 42 poin untuk menilai aset digital bisnis Anda.',
+                'noindex' => 1, 'in_sitemap' => 0,
             ]),
             'blog' => array_replace($page, [
                 'title' => 'Blog Digital Branding untuk Owner Bisnis | Media Branding ID',

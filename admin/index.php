@@ -10,6 +10,7 @@ require $inc . 'admin_leads.php';
 require $inc . 'admin_posts.php';
 require $inc . 'admin_cats.php';
 require $inc . 'admin_seo.php';
+require $inc . 'checkup.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
@@ -29,7 +30,7 @@ $authed = !$setup && !empty($_SESSION['ok']) && !empty($_SESSION['t']) && (time(
 $ip = mbi_ip_hash();
 $err = '';
 
-$mods = ['leads' => 'Leads', 'posts' => 'Artikel', 'post' => 'Editor artikel', 'cats' => 'Kategori Blog', 'seo' => 'Pengaturan SEO', 'upload' => '', 'preview' => ''];
+$mods = ['leads' => 'Leads', 'posts' => 'Artikel', 'post' => 'Editor artikel', 'cats' => 'Kategori Blog', 'seo' => 'Pengaturan SEO', 'checkup' => 'Checkup', 'upload' => '', 'preview' => ''];
 $m = isset($_GET['m']) && isset($mods[$_GET['m']]) ? (string)$_GET['m'] : 'leads';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
