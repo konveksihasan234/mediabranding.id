@@ -34,7 +34,7 @@ function mbi_pages_base() {
         'guide' => ['label' => 'Panduan 7 Bab (Free Guide)', 'path' => '/panduan-digital-branding-7bab/', 'tpl' => 'guide.html'],
         'konsultasi' => ['label' => 'Konsultasi Digital Branding', 'path' => '/konsultan-digital-branding-marketing/', 'tpl' => 'consult.html'],
         'blog'  => ['label' => 'Blog (halaman daftar artikel)', 'path' => '/blog/', 'tpl' => null],
-        'checkup' => ['label' => 'Business Digital Checkup (privat, tautan langsung)', 'path' => '/checkup-bisnis-digital-9c4f/', 'tpl' => 'checkup.html'],
+        'checkup' => ['label' => 'Business Digital Checkup (privat, tautan langsung)', 'path' => '/checkup-bisnis-digital/', 'tpl' => 'checkup.html'],
     ];
 }
 /* Halaman baru otomatis: setiap folder di root situs yang berisi index.html / index.htm / index.php
