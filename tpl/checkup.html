@@ -51,7 +51,7 @@ p{margin:0}
 .l2{background:var(--s2-bg)}.l2 b{color:var(--s2)}
 .l3{background:var(--s3-bg)}.l3 b{color:var(--s3)}
 .rules{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
-.ident{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ident{display:grid;grid-template-columns:1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-size:13px;font-weight:600}
 .field label i{font-style:normal;color:var(--s1)}
@@ -132,7 +132,7 @@ p{margin:0}
 .rp-head small{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
 .rp-head h1{font-size:26px;font-weight:800;margin:4px 0 0;color:#fff}
 .rp-body{padding:22px 36px 30px;display:flex;flex-direction:column;gap:16px}
-.rp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:11px}
+.rp-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;font-size:11px}
 .rp-meta span{display:block;color:#5d6190;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em}
 .rp-meta b{font-size:12px}
 .rp-score{display:flex;gap:18px;align-items:center;border:1px solid #e1dcf7;border-radius:10px;padding:14px 16px;background:#f7f6ff}
@@ -187,7 +187,6 @@ footer{font-size:13px;color:var(--muted);text-align:center;font-family:var(--f-m
     <h3 id="idt" class="panel-h">Data bisnis</h3>
     <div class="ident">
       <div class="field" id="w-bisnis"><label for="f-bisnis">Nama bisnis <i>*</i></label><input id="f-bisnis" autocomplete="organization" placeholder="contoh: Konveksi Maju Jaya"></div>
-      <div class="field" id="w-kontak"><label for="f-kontak">Nomor WhatsApp Anda <i>*</i></label><input id="f-kontak" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx"><small>Untuk mengirim pembahasan hasil checkup Anda.</small></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Website <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
   </section>
@@ -259,7 +258,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;font-family:var(--f-m
       <p><b>Langkah berikutnya:</b> unduh PDF hasil checkup Anda, lalu kirim ke WhatsApp kami agar bisa langsung dibahas.</p>
       <div class="actions">
         <button class="btn" id="pdfBtn" type="button">Unduh PDF hasil</button>
-        <a class="btn ghost" id="waLink" href="https://wa.link/jz23ut" target="_blank" rel="noopener">Buka WhatsApp kami</a>
+        <a class="btn ghost" id="waLink" href="https://api.whatsapp.com/send/?phone=6281911991180&text=Halo%2C+saya+ingin+jadwalkan+Audit+%26+Konsultasi+Digital+Branding.&type=phone_number&app_absent=0" target="_blank" rel="noopener">Buka WhatsApp kami</a>
       </div>
       <span class="status" id="pdfStatus" aria-live="polite"></span>
     </div>
@@ -362,15 +361,13 @@ document.addEventListener("click",e=>{
   try{ localStorage.setItem("dc-answers", JSON.stringify(answers)); }catch(err){}
   update();
 });
-["bisnis","kontak"].forEach(k=>{
+["bisnis"].forEach(k=>{
   const el = $("#f-"+k);
   try{ el.value = localStorage.getItem("dc-"+k)||""; }catch(e){}
   el.addEventListener("input",()=>{ try{localStorage.setItem("dc-"+k,el.value)}catch(e){}; update(); });
 });
 
 const val = id=>((($("#f-"+id))||{}).value||"").trim();
-const normWA = s=>{let d=String(s||"").replace(/\D/g,""); if(d.startsWith("0")) d="62"+d.slice(1); else if(d.startsWith("8")) d="62"+d; return d;};
-const waOK = s=>/^628\d{7,12}$/.test(normWA(s));
 
 function calc(){
   const done = ITEMS.filter(it=>answers[it.id]).length;
@@ -380,7 +377,7 @@ function calc(){
   return {done,total,perBab,complete,band:complete?bandOf(total):null};
 }
 function missingFields(){
-  const m=[]; if(!val("bisnis")) m.push("bisnis"); if(!waOK(val("kontak"))) m.push("kontak"); return m;
+  const m=[]; if(!val("bisnis")) m.push("bisnis"); return m;
 }
 const ratioCol = r=>r<.57?"var(--s1)":r<.8?"var(--s2)":"var(--s3)";
 
@@ -415,12 +412,12 @@ function update(){
   }
   document.querySelectorAll(".ktab tr[data-band]").forEach(tr=>tr.classList.toggle("on", !!r.band && tr.dataset.band===r.band.key));
   const miss = missingFields();
-  ["bisnis","kontak"].forEach(k=>$("#w-"+k).classList.toggle("err", triedSave && miss.includes(k)));
+  ["bisnis"].forEach(k=>$("#w-"+k).classList.toggle("err", triedSave && miss.includes(k)));
   const st = $("#saveStatus");
-  if(saved){ $("#offerBtn").disabled=true; return; }
+  if(saved) return;
   st.className="status";
   if(!r.complete) st.textContent = "Lengkapi 42 poin untuk mengirim hasil.";
-  else if(miss.length) st.textContent = "Isi nama bisnis dan nomor WhatsApp yang valid di bagian Data bisnis.";
+  else if(miss.length) st.textContent = "Isi nama bisnis di bagian Data bisnis.";
   else st.textContent = "";
 }
 
@@ -437,14 +434,14 @@ async function send(){
   const miss = missingFields();
   if(miss.length){ update(); os.className="status bad"; os.textContent="Lengkapi data yang ditandai merah, lalu kirim lagi."; $("#f-"+miss[0]).focus(); return; }
   const btn = $("#offerBtn"); btn.disabled = true; os.className="status"; os.textContent = "Mengirim…";
-  const doc = {bisnis:val("bisnis").slice(0,120),kontak:normWA(val("kontak")),minat:$("#f-minat").checked,website:$("#f-website").value,jawaban:Object.fromEntries(ITEMS.map(i=>[i.id,answers[i.id]]))};
+  const doc = {bisnis:val("bisnis").slice(0,120),minat:$("#f-minat").checked,website:$("#f-website").value,jawaban:Object.fromEntries(ITEMS.map(i=>[i.id,answers[i.id]]))};
   try{
     const res = await fetch("/api/checkup.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(doc)});
     const j = await res.json().catch(()=>({}));
     if(!res.ok||!j.ok) throw new Error(res.status===429?"rate":"fail");
     saved = true; os.className="status ok";
     os.textContent = doc.minat?"Terkirim. Kami akan menghubungi Anda lewat WhatsApp.":"Terkirim. Terima kasih, hasil Anda sudah tercatat.";
-    btn.textContent = "Terkirim ✓";
+    btn.disabled = false; btn.textContent = "Lanjut ke WhatsApp"; btn.onclick = ()=>window.open(WA_LINK,"_blank","noopener");
     $("#afterSend").hidden = false; $("#afterSend").scrollIntoView({behavior:"smooth",block:"center"});
   }catch(e){
     os.className="status bad";
@@ -452,10 +449,10 @@ async function send(){
     btn.disabled = false;
   }
 }
-$("#offerBtn").addEventListener("click",send);
+$("#offerBtn").addEventListener("click",()=>{ if(!saved) send(); });
 
 /* ===== PDF hasil ===== */
-const WA_LINK = "https://wa.link/jz23ut";
+const WA_LINK = "https://api.whatsapp.com/send/?phone=6281911991180&text=Halo%2C+saya+ingin+jadwalkan+Audit+%26+Konsultasi+Digital+Branding.&type=phone_number&app_absent=0";
 const WA_LABEL = "Media Branding ID";
 function buildReport(){
   const r = calc(), b = r.band;
@@ -466,7 +463,6 @@ function buildReport(){
   <div class="rp-head"><small>Media Branding ID · Hasil Business Digital Checkup</small><h1>${esc(val("bisnis")||"Bisnis Anda")}</h1></div>
   <div class="rp-body">
     <div class="rp-meta">
-      <div><span>WhatsApp</span><b>${esc(val("kontak")?"+"+normWA(val("kontak")):"-")}</b></div>
       <div><span>Tanggal</span><b>${tgl}</b></div>
       <div><span>Minat audit</span><b>${$("#f-minat").checked?"Ya":"Tidak"}</b></div>
     </div>

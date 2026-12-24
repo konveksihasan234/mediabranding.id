@@ -54,13 +54,12 @@ function mbi_adm_checkup_view() {
     <p class="mute" style="margin:0 0 10px"><?= $n ?> pengisi · rata-rata skor <?= $n ? (int)$avg : '–' ?> · minat audit <?= (int)$lead ?>. Halaman checkup bersifat privat (noindex, tidak ada di menu).</p>
     <?php if (!$rows): ?><p class="mute">Belum ada data.</p><?php else: ?>
     <table>
-      <thead><tr><th>Waktu (WIB)</th><th>Bisnis</th><th>WhatsApp</th><th>Skor</th><th>Kesimpulan</th><th>Per bab</th><th>Audit</th><th></th></tr></thead>
+      <thead><tr><th>Waktu (WIB)</th><th>Bisnis</th><th>Skor</th><th>Kesimpulan</th><th>Per bab</th><th>Audit</th><th></th></tr></thead>
       <tbody>
-      <?php foreach ($rows as $r): $wa = preg_replace('/\D/', '', (string)$r['kontak']); ?>
+      <?php foreach ($rows as $r): ?>
         <tr>
           <td><?= h(mbi_fmt($r['ts'])) ?></td>
           <td><?= h($r['bisnis']) ?></td>
-          <td><?php if ($wa !== ''): ?><a href="https://wa.me/<?= h($wa) ?>" target="_blank" rel="noopener">+<?= h($wa) ?></a><?php endif; ?></td>
           <td><b><?= (int)$r['total'] ?></b>/126</td>
           <td><?= h(mbi_checkup_band_label($r['band'])) ?></td>
           <td class="mute"><?= h(implode(' · ', array_map('intval', isset($r['perBab']) ? array_values($r['perBab']) : []))) ?></td>

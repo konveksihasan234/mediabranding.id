@@ -25,7 +25,7 @@ $bisnis = trim(preg_replace('/\s+/u', ' ', strip_tags((string)(isset($in['bisnis
 $bisnis = function_exists('mb_substr') ? mb_substr($bisnis, 0, 120, 'UTF-8') : substr($bisnis, 0, 120);
 $wa = preg_replace('/\D/', '', (string)(isset($in['kontak']) ? $in['kontak'] : ''));
 if (strpos($wa, '0') === 0) $wa = '62' . substr($wa, 1); elseif (strpos($wa, '8') === 0) $wa = '62' . $wa;
-if ($bisnis === '' || !preg_match('/^628\d{7,12}$/', $wa)) mbi_json(422, ['ok' => false, 'error' => 'data']);
+if ($bisnis === '' || ($wa !== '' && !preg_match('/^628\d{7,12}$/', $wa))) mbi_json(422, ['ok' => false, 'error' => 'data']);
 
 $ans = isset($in['jawaban']) && is_array($in['jawaban']) ? $in['jawaban'] : [];
 $clean = []; $perBab = [];
