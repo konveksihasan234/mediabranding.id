@@ -248,7 +248,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;font-family:var(--f-m
         <tr><td>Belum perlu</td><td>Owner yang sudah bisa membenahi sendiri dari daftar PR di checkup</td></tr>
       </tbody>
     </table>
-    <span class="price">Rp490.000 · sekali bayar tanpa kontrak</span>
+    <span class="price">Rp490.000</span>
     <label class="check" for="f-minat"><input type="checkbox" id="f-minat" checked><span>Saya tertarik <b>Audit &amp; Konsultasi 1:1</b>. Hubungi saya lewat WhatsApp.</span></label>
     <div class="actions">
       <button class="btn" id="offerBtn" type="button">Saya Minat</button>
@@ -423,33 +423,29 @@ function update(){
 
 async function send(){
   const r = calc(), os = $("#saveStatus");
+  window.open(WA_LINK,"_blank","noopener"); // tombol Saya Minat selalu membuka WhatsApp
   if(saved) return;
-  if(!r.complete){
-    const first = ITEMS.find(i=>!answers[i.id]); update();
-    os.className = "status bad"; os.textContent = "Lengkapi "+(42-r.done)+" poin lagi, lalu kirim hasil.";
-    if(first) $("#q-"+first.id.replace(".","-")).scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+  if(!r.complete){ update(); os.className = "status"; os.textContent = "Lengkapi "+(42-r.done)+" poin dan nama bisnis, lalu tekan Saya Minat lagi agar hasil Anda ikut terkirim."; return; }
   triedSave = true;
   const miss = missingFields();
-  if(miss.length){ update(); os.className="status bad"; os.textContent="Lengkapi data yang ditandai merah, lalu kirim lagi."; $("#f-"+miss[0]).focus(); return; }
-  const btn = $("#offerBtn"); btn.disabled = true; os.className="status"; os.textContent = "Mengirim…";
+  if(miss.length){ update(); os.className="status bad"; os.textContent="Isi nama bisnis (ditandai merah), lalu tekan Saya Minat lagi agar hasil Anda ikut terkirim."; $("#f-"+miss[0]).focus(); return; }
+  const btn = $("#offerBtn"); btn.disabled = true; os.className="status"; os.textContent = "Mengirim hasil…";
   const doc = {bisnis:val("bisnis").slice(0,120),minat:$("#f-minat").checked,website:$("#f-website").value,jawaban:Object.fromEntries(ITEMS.map(i=>[i.id,answers[i.id]]))};
   try{
     const res = await fetch("/api/checkup.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(doc)});
     const j = await res.json().catch(()=>({}));
     if(!res.ok||!j.ok) throw new Error(res.status===429?"rate":"fail");
     saved = true; os.className="status ok";
-    os.textContent = doc.minat?"Terkirim. Kami akan menghubungi Anda lewat WhatsApp.":"Terkirim. Terima kasih, hasil Anda sudah tercatat.";
-    btn.disabled = false; btn.textContent = "Lanjut ke WhatsApp"; btn.onclick = ()=>window.open(WA_LINK,"_blank","noopener");
+    os.textContent = "Hasil Anda sudah terkirim. Lanjutkan chat di WhatsApp.";
+    btn.disabled = false;
     $("#afterSend").hidden = false; $("#afterSend").scrollIntoView({behavior:"smooth",block:"center"});
   }catch(e){
     os.className="status bad";
-    os.textContent = e.message==="rate" ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." : "Hasil belum terkirim karena gangguan sementara. Coba lagi sebentar.";
+    os.textContent = e.message==="rate" ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." : "Hasil belum terkirim karena gangguan sementara. Tekan Saya Minat lagi.";
     btn.disabled = false;
   }
 }
-$("#offerBtn").addEventListener("click",()=>{ if(!saved) send(); });
+$("#offerBtn").addEventListener("click",send);
 
 /* ===== PDF hasil ===== */
 const WA_LINK = "https://api.whatsapp.com/send/?phone=6281911991180&text=Halo%2C+saya+ingin+jadwalkan+Audit+%26+Konsultasi+Digital+Branding.&type=phone_number&app_absent=0";
